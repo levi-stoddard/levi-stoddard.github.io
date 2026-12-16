@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>qa</title></head><body>
+<style>html,body{margin:0;padding:0;background:#0b111a}</style>
+<div id="qa">
+<style>
+#qa{--pn2:#132030;--bd:#22364a;--tx:#e8eef4;--mu:#8aa0b5;--cy:#4cc3f5;--or:#f2a93b;--gr:#54d68c;
+font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#0b111a;border-radius:14px;padding:22px;box-sizing:border-box;
+background-image:linear-gradient(rgba(76,195,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,195,245,.05) 1px,transparent 1px);background-size:40px 40px}
+#qa *{box-sizing:border-box}
+#qa .p{background:rgba(15,23,34,.95);border:1px solid var(--bd);border-radius:16px;padding:20px 22px;display:grid;grid-template-columns:1fr 1.35fr;gap:20px}
+#qa .k{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.14em}
+#qa h3{margin:8px 0 4px;font-size:22px}
+#qa .sub{margin:0 0 14px;color:var(--mu);font-size:13px}
+#qa .qs{display:flex;flex-direction:column;gap:8px}
+#qa .q{font:inherit;font-size:14px;text-align:left;color:var(--tx);background:var(--pn2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .2s}
+#qa .q:hover{border-color:var(--cy);transform:translateX(3px)}
+#qa .q.done{color:var(--mu)}
+#qa .q.sel{border-color:var(--or);color:var(--tx);box-shadow:0 0 12px rgba(242,169,59,.25)}
+#qa .chat{border:1px solid var(--bd);border-radius:12px;background:var(--pn2);padding:14px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+#qa .m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;animation:qai .3s ease}
+@keyframes qai{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#qa .m.u{align-self:flex-end;background:#1f3a55;border-bottom-right-radius:4px}
+#qa .m.a{align-self:flex-start;background:#0f1722;border:1px solid var(--bd);border-bottom-left-radius:4px}
+#qa .m.a b{display:block;font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.1em;margin-bottom:6px}
+#qa .m a{color:var(--cy)}
+#qa .dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--mu);animation:qad 1s infinite}
+#qa .dots span:nth-child(2){animation-delay:.15s}#qa .dots span:nth-child(3){animation-delay:.3s}
+@keyframes qad{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#qa .ft{margin-top:8px;font-size:11px;color:#5e7a92}
+@media (max-width:760px){#qa{padding:12px}#qa .p{grid-template-columns:1fr}#qa .chat{height:300px}}
+#qa .p{position:relative}
+#qa .cta{display:inline-block;margin-top:10px;font:600 13px/1 Inter,Arial,sans-serif;color:#0b111a;background:var(--or);border:0;border-radius:8px;padding:10px 14px;cursor:pointer;box-shadow:0 0 14px rgba(242,169,59,.35);animation:qap 1.8s ease-in-out infinite}
+@keyframes qap{50%{box-shadow:0 0 22px rgba(242,169,59,.6)}}
+#qa .ov{position:absolute;inset:0;background:rgba(8,12,18,.94);border-radius:16px;display:none;flex-direction:column;padding:14px;z-index:5;animation:qai .25s ease}
+#qa .ov.on{display:flex}
+#qa .ovh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#qa .ovh b{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.14em}
+#qa .ovh button{font:inherit;font-size:13px;color:var(--tx);background:var(--pn2);border:1px solid var(--bd);border-radius:8px;padding:6px 10px;cursor:pointer}
+#qa .ov iframe{flex:1;width:100%;border:0;border-radius:10px;background:#fff}
+#qa .ov .alt{margin-top:8px;font-size:12px;color:var(--mu)}#qa .ov .alt a{color:var(--cy)}
+</style>
+<div class="p">
+ <div>
+  <div class="k">ASK LEVI</div>
+  <h3>Questions I get asked</h3>
+  <p class="sub">Pick one. These answers are written ahead of time. This isn't a live AI chat.</p>
+  <div class="qs" id="qaqs"></div>
+ </div>
+ <div>
+  <div class="chat" id="qach" aria-live="polite"><div class="m a"><b>LEVI</b>Hi, I'm Levi. Pick a question on the left and I'll answer it.</div></div>
+  <div class="ft">Pre-written answers.</div>
+ </div>
+<div class="ov" id="qaov" role="dialog" aria-label="Contact form"><div class="ovh"><b>GET IN TOUCH</b><button type="button" id="qaclose">Close</button></div><iframe id="qaform" title="Contact form" data-src="https://docs.google.com/forms/d/e/1FAIpQLScUH68a5BGsu-CaMbmZUDSbf8vYbH5voXcyecGQ1xPuPD7IUw/viewform?embedded=true" loading="lazy"></iframe><div class="alt">Form not showing? <a href="https://docs.google.com/forms/d/e/1FAIpQLScUH68a5BGsu-CaMbmZUDSbf8vYbH5voXcyecGQ1xPuPD7IUw/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</div></div>
+</div>
+<script>
+(function(){
+var Q=[
+['What roles are you looking for?','Construction tech sales, sales engineering, BIM/VDC and AI solutions roles, remote or in Florida.'],
+['Why go from construction into software?','I spent 17 years building: concrete, site layout, superintendent work, then project engineering and BIM. Contractors buy technology their crews never use. I know both sides, so I can sell and build tools that get used on the jobsite.'],
+['What did you do at Avidia?','I built the sales function from zero: pipeline, CRM, demos and proofs of concept, and I ran the sales cycles myself. 8 of my 10+ key accounts were construction firms. Inbound leads rose 66%, and lead-to-opportunity conversion rose 40%.'],
+['What field tech have you run?','Topcon GPT-8200A and GPT-9000A robotic total stations for layout, meshing survey points into surface models. A laser screed guided in 3D by a Trimble 5600 robotic total station. Revit for BIM coordination, and Procore for RFIs and submittals.'],
+['What are you building now?','AI tools: GovCon Scout for federal bids, Engineering HQ where AI agents suggest changes and a person signs off, ForgeX for fixed-price automation work orders, and Binnacle Connect for live marine telemetry. I set the design, the rules and the tests, and AI coding tools do the implementation.'],
+['How do I get in touch with you?','The quickest way is my contact form. Leave your name, email and a short message, and it comes straight to my inbox. You can also message me on <a href="https://www.linkedin.com/in/levi-stoddard/" target="_blank" rel="noopener">LinkedIn</a>.',1]
+];
+var ov=document.getElementById('qaov'),fr=document.getElementById('qaform');
+function openForm(){if(!fr.src)fr.src=fr.dataset.src;ov.classList.add('on');}
+document.getElementById('qaclose').onclick=function(){ov.classList.remove('on');};
+var qs=document.getElementById('qaqs'),ch=document.getElementById('qach'),busy=false;
+function add(cls,html){var d=document.createElement('div');d.className='m '+cls;d.innerHTML=html;ch.appendChild(d);ch.scrollTop=ch.scrollHeight;return d;}
+Q.forEach(function(q,i){var b=document.createElement('button');b.type='button';b.className='q';b.textContent=q[0];qs.appendChild(b);
+ b.addEventListener('click',function(){if(busy)return;busy=true;qs.querySelectorAll('.q').forEach(function(x){x.classList.remove('sel');});b.classList.add('sel','done');
+  add('u',q[0]);var t=add('a','<span class="dots"><span></span><span></span><span></span></span>');
+  setTimeout(function(){var full=q[1],plain=full.replace(/<[^>]+>/g,''),n=0;t.innerHTML='<b>LEVI</b><span></span>';var sp=t.querySelector('span');
+   var iv=setInterval(function(){n+=3;if(n>=plain.length){clearInterval(iv);sp.innerHTML=full;if(q[2]){var c=document.createElement('button');c.type='button';c.className='cta';c.textContent='Write to me';c.onclick=openForm;t.appendChild(document.createElement('br'));t.appendChild(c);}busy=false;ch.scrollTop=ch.scrollHeight;return;}sp.textContent=plain.slice(0,n);ch.scrollTop=ch.scrollHeight;},18);
+  },700);});});
+var btns=qs.querySelectorAll('.q');
+function pick(i){if(!btns[i])return;if(busy){return setTimeout(function(){pick(i)},300);}btns[i].click();}
+addEventListener('message',function(e){if(e.source!==parent)return;var d=e.data;if(d&&typeof d.ask==='number')pick(d.ask);if(d&&d.form)openForm();});
+var m=location.hash.match(/q=(\d+)/);if(m)setTimeout(function(){pick(+m[1])},400);
+})();
+</script>
+</div>
+</body></html>

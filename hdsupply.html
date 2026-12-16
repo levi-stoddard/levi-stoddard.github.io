@@ -1,0 +1,88 @@
+<style>html,body{margin:0;padding:0;background:#0b111a}</style>
+<div id="hd">
+<style>
+#hd{--pn2:#132030;--bd:#22364a;--tx:#e8eef4;--mu:#8aa0b5;--cy:#4cc3f5;--or:#f2a93b;--gr:#54d68c;
+font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#0b111a;border-radius:14px;padding:22px;box-sizing:border-box;
+background-image:linear-gradient(rgba(76,195,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,195,245,.05) 1px,transparent 1px);background-size:40px 40px}
+#hd *{box-sizing:border-box}
+#hd .p{background:rgba(15,23,34,.95);border:1px solid var(--bd);border-radius:16px;padding:20px 22px}
+#hd .k{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.14em}
+#hd h3{margin:8px 0 4px;font-size:22px}
+#hd .sub{margin:0;color:var(--mu);font-size:14px}
+#hd .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px}
+#hd .ch{position:relative;height:300px;border:1px solid var(--bd);border-radius:12px;background:var(--pn2);padding:18px 18px 40px 56px}
+#hd .ax{position:absolute;left:56px;right:18px;border-top:1px dashed #2a3f55;font-size:11px;color:var(--mu)}
+#hd .ax span{position:absolute;left:-46px;top:-8px;width:40px;text-align:right}
+#hd .bars{position:absolute;left:56px;right:18px;bottom:40px;top:18px;display:flex;align-items:flex-end;justify-content:space-around}
+#hd .bar{position:relative;width:24%;height:0;border-radius:8px 8px 0 0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+#hd .bar.a{background:linear-gradient(#4cc3f5,#2b7fa8)}
+#hd .bar.b{background:linear-gradient(#54d68c,#2c8a57);transition-delay:.35s}
+#hd .bar.c{background:repeating-linear-gradient(135deg,rgba(242,169,59,.28) 0 6px,transparent 6px 12px);border:2px dashed var(--or);border-bottom:0;transition-delay:.7s}
+#hd .bar b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:15px;white-space:nowrap}
+#hd .bar.c b{color:var(--or)}
+#hd .bar i{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--mu);white-space:nowrap}
+#hd .st{display:flex;flex-direction:column;gap:12px}
+#hd .tile{border:1px solid var(--bd);border-radius:12px;background:var(--pn2);padding:14px 16px}
+#hd .tile .n{font-size:30px;font-weight:700;line-height:1}
+#hd .tile .l{font-size:13px;color:var(--mu);margin-top:6px}
+#hd .keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+#hd .keys u{height:16px;border-radius:4px;border:1px solid var(--bd);background:#0f1722;transition:all .3s;text-decoration:none}
+#hd .keys u.on{background:var(--cy);border-color:var(--cy);box-shadow:0 0 8px rgba(76,195,245,.5)}
+#hd .pb{height:10px;border-radius:5px;background:#0f1722;margin-top:10px;overflow:hidden}
+#hd .pb b{display:block;height:100%;width:0;background:var(--gr);border-radius:5px;transition:width 1.6s cubic-bezier(.2,.8,.2,1) .4s}
+#hd .pr{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px}
+#hd .pr .s{padding:8px 12px;border:1px solid var(--bd);border-radius:99px;color:var(--mu);background:var(--pn2);transition:all .6s}
+#hd .pr .s.on{border-color:var(--or);color:#0b111a;background:var(--or);font-weight:700;box-shadow:0 0 14px rgba(242,169,59,.45)}
+#hd .pr .ln{flex:0 0 60px;height:2px;background:#2c4258;position:relative;overflow:hidden}
+#hd .pr .ln:after{content:"";position:absolute;inset:0;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .8s 2s}
+#hd.go .pr .ln:after{transform:scaleX(1)}
+#hd .pr .t{color:var(--mu);font-size:13px}
+#hd .note{margin-top:12px;font-size:12px;color:var(--mu)}
+@media (max-width:700px){#hd{padding:12px}#hd .grid{grid-template-columns:1fr}#hd .ch{height:260px}#hd .pr{flex-wrap:wrap}}
+</style>
+<div class="p">
+ <div class="k">HD SUPPLY · PACIFIC NORTHWEST HOSPITALITY</div>
+ <h3>Sales by year, April 2016 to March 2018</h3>
+ <p class="sub">Selling to hotels and hotel management companies.</p>
+ <div class="grid">
+  <div class="ch">
+   <div class="ax" style="bottom:40px"><span>$0</span></div>
+   <div class="ax" style="bottom:calc(40px + (100% - 58px)*.5/2.4)"><span>$0.5M</span></div>
+   <div class="ax" style="bottom:calc(40px + (100% - 58px)*1/2.4)"><span>$1M</span></div>
+   <div class="ax" style="bottom:calc(40px + (100% - 58px)*1.5/2.4)"><span>$1.5M</span></div>
+   <div class="ax" style="bottom:calc(40px + (100% - 58px)*2/2.4)"><span>$2M</span></div>
+   <div class="bars">
+    <div class="bar a" data-h="62.5"><b id="hdv1">$0</b><i>Year one</i></div>
+    <div class="bar b" data-h="66.7"><b id="hdv2">$0</b><i>Year two</i></div>
+    <div class="bar c" data-h="83.3"><b>$2M+</b><i>On pace for</i></div>
+   </div>
+  </div>
+  <div class="st">
+   <div class="tile"><div class="n" id="hdc">0</div><div class="l">New hotel and management-company contracts in year one</div><div class="keys" id="hdk"></div></div>
+   <div class="tile"><div class="n" id="hdx">+0%</div><div class="l">Cross-sell and upsell</div><div class="pb"><b id="hdb"></b></div></div>
+  </div>
+ </div>
+ <div class="pr"><span class="s" id="hds1">Sales Associate</span><span class="ln"></span><span class="s" id="hds2">Sales Specialist</span><span class="t">Promoted</span></div>
+ <div class="note">The dotted bar is where year two was heading when I left in March 2018, not a closed total.</div>
+</div>
+<script>
+(function(){
+var R=document.getElementById("hd"),k=document.getElementById("hdk"),done=false;
+for(var i=0;i<14;i++){k.appendChild(document.createElement("u"))}
+function count(el,to,dur,fmt){var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/dur);p=1-Math.pow(1-p,3);el.textContent=fmt(to*p);if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function run(){if(done)return;done=true;R.classList.add("go");
+ R.querySelectorAll(".bar").forEach(function(b){b.style.height=b.dataset.h+"%"});
+ setTimeout(function(){count(document.getElementById("hdv1"),1.5,1400,function(v){return "$"+v.toFixed(1)+"M"})},0);
+ setTimeout(function(){count(document.getElementById("hdv2"),1.6,1400,function(v){return "$"+v.toFixed(1)+"M"})},350);
+ count(document.getElementById("hdc"),14,1600,function(v){return Math.round(v)});
+ k.querySelectorAll("u").forEach(function(u,i){setTimeout(function(){u.classList.add("on")},120*i)});
+ count(document.getElementById("hdx"),25,1800,function(v){return "+"+Math.round(v)+"%"});
+ document.getElementById("hdb").style.width="25%";
+ document.getElementById("hds1").classList.add("on");
+ setTimeout(function(){document.getElementById("hds1").classList.remove("on");document.getElementById("hds2").classList.add("on")},2800);
+}
+if("IntersectionObserver" in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)run()},{threshold:.3}).observe(R)}else run();
+setTimeout(run,4000);
+})();
+</script>
+</div>

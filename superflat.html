@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>superflat</title></head><body>
+<style>html,body{margin:0;padding:0;background:#0b111a}</style>
+<div id="sf">
+<style>
+#sf{--pn2:#132030;--bd:#22364a;--tx:#e8eef4;--mu:#8aa0b5;--cy:#4cc3f5;--or:#f2a93b;--gr:#54d68c;
+font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#0b111a;border-radius:14px;padding:22px;box-sizing:border-box;
+background-image:linear-gradient(rgba(76,195,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,195,245,.05) 1px,transparent 1px);background-size:40px 40px}
+#sf *{box-sizing:border-box}
+#sf .p{background:rgba(15,23,34,.95);border:1px solid var(--bd);border-radius:16px;padding:20px 22px}
+#sf .k{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.14em}
+#sf h3{margin:8px 0 4px;font-size:22px}
+#sf .sub{margin:0;color:var(--mu);font-size:14px}
+#sf .grid{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-top:16px}
+#sf .cvw{position:relative;height:270px;border:1px solid var(--bd);border-radius:12px;background:var(--pn2);overflow:hidden}
+#sf canvas{position:absolute;inset:0;width:100%;height:100%}
+#sf .il{position:absolute;right:10px;bottom:8px;font-size:11px;color:#5e7a92}
+#sf .side{display:flex;flex-direction:column;gap:12px}
+#sf .box{border:1px solid var(--bd);border-radius:12px;background:var(--pn2);padding:14px 16px}
+#sf .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+#sf .lab b{color:var(--tx);font-weight:600}
+#sf .ro{font:13px/1.7 ui-monospace,Menlo,Consolas,monospace;color:var(--cy)}
+#sf .ro span{color:var(--mu);display:inline-block;width:92px}
+#sf .gb{height:10px;border-radius:5px;background:#0f1722;margin:8px 0 12px;overflow:hidden;position:relative}
+#sf .gb b{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#f2a93b,#54d68c);transition:width .25s linear}
+#sf .ok{font-size:13px;color:var(--gr);font-weight:700;opacity:0;transition:opacity .5s}
+#sf .ok.on{opacity:1}
+#sf .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+#sf .t{border:1px solid var(--bd);border-radius:12px;background:var(--pn2);padding:12px 14px;font-size:13px;color:var(--mu);opacity:0;transform:translateY(8px);transition:all .5s}
+#sf .t b{display:block;color:var(--tx);font-size:14px;margin-bottom:4px}
+#sf.go .t{opacity:1;transform:none}
+#sf.go .t:nth-child(2){transition-delay:.15s}#sf.go .t:nth-child(3){transition-delay:.3s}#sf.go .t:nth-child(4){transition-delay:.45s}
+#sf .rp{font:inherit;font-size:12px;color:var(--mu);background:none;border:1px solid var(--bd);border-radius:99px;padding:6px 12px;cursor:pointer;margin-top:auto;align-self:flex-start}
+#sf .rp:hover{color:var(--tx);border-color:var(--cy)}
+@media (max-width:760px){#sf{padding:12px}#sf .grid{grid-template-columns:1fr}#sf .tiles{grid-template-columns:1fr 1fr}}
+</style>
+<div class="p">
+ <div class="k">STODDARD CONSTRUCTION · SUPERFLAT FLOORS</div>
+ <h3>A laser screed, guided in 3D by a robotic total station</h3>
+ <p class="sub">The station locks onto the screed head and holds it to the model, so the slab comes in flat and level.</p>
+ <div class="grid">
+  <div class="cvw"><canvas aria-hidden="true"></canvas><div class="il">Illustration</div></div>
+  <div class="side">
+   <div class="box ro" aria-hidden="true">
+    <div><span>STATION</span>Trimble 5600 DR200+</div>
+    <div><span>TRACKING</span><i id="sftr" style="font-style:normal">Autolock · searching</i></div>
+    <div><span>HEAD OFFSET</span><i id="sfof" style="font-style:normal">+0.000 ft</i></div>
+   </div>
+   <div class="box">
+    <div class="lab"><b>Flatness (FF)</b><span id="sff">placing</span></div><div class="gb"><b id="sfgf"></b></div>
+    <div class="lab"><b>Levelness (FL)</b><span id="sfl">placing</span></div><div class="gb"><b id="sfgl"></b></div>
+    <div class="ok" id="sfok">✓ Held to FF/FL tolerances</div>
+   </div>
+   <button class="rp" type="button" id="sfrp">Replay</button>
+  </div>
+ </div>
+ <div class="tiles">
+  <div class="t"><b>Superflat floors</b>Held to FF/FL flatness and levelness tolerances.</div>
+  <div class="t"><b>3D-guided screed</b>Trimble 5600 DR200+ with Autolock and an early Trimble ATS.</div>
+  <div class="t"><b>Robotic layout</b>Topcon GPT-8200A, survey points meshed into surface models.</div>
+  <div class="t"><b>Paving and finishing</b>3D, 2D and flat concrete paving, and concrete riding machines.</div>
+ </div>
+</div>
+<script>
+(function(){
+var root=document.getElementById('sf'),wrap=root.querySelector('.cvw'),cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),W=0,H=0,DPR=Math.min(2,window.devicePixelRatio||1);
+var t0=0,run=false,D=9;
+function size(){var r=wrap.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+size();window.addEventListener('resize',size);
+function rough(x){return 7*Math.sin(x*.045)+4*Math.sin(x*.13+1)+2.5*Math.sin(x*.31+2);}
+var gf=document.getElementById('sfgf'),gl=document.getElementById('sfgl'),ok=document.getElementById('sfok'),tr=document.getElementById('sftr'),of=document.getElementById('sfof'),ff=document.getElementById('sff'),fl=document.getElementById('sfl');
+function frame(now){
+ if(!run){requestAnimationFrame(frame);return;}
+ var t=(now-t0)/1000,p=Math.max(0,Math.min(1,(t-1.2)/(D-2)));
+ ctx.clearRect(0,0,W,H);
+ var x0=36,x1=W-120,top=H*.62,sub=H*.84,head=x0+(x1-x0)*p;
+ // subgrade
+ ctx.fillStyle='#2a2116';ctx.fillRect(0,sub,W,H-sub);ctx.strokeStyle='#5a4630';ctx.lineWidth=1;
+ for(var g=0;g<W;g+=14){ctx.beginPath();ctx.moveTo(g,sub+6);ctx.lineTo(g+6,sub+14);ctx.stroke();}
+ // forms
+ ctx.fillStyle='#8aa0b5';ctx.fillRect(x0-10,top-14,8,sub-top+14);ctx.fillRect(x1+2,top-14,8,sub-top+14);
+ // concrete: flat behind head, rough ahead
+ ctx.beginPath();ctx.moveTo(x0,sub);
+ for(var x=x0;x<=x1;x+=3){var y=x<head?top:top+rough(x)-6;ctx.lineTo(x,y);}
+ ctx.lineTo(x1,sub);ctx.closePath();ctx.fillStyle='#6f7882';ctx.fill();
+ // wet sheen on flat part
+ ctx.strokeStyle='rgba(200,225,245,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x0,top);ctx.lineTo(Math.max(x0,head),top);ctx.stroke();
+ // design elevation line
+ ctx.setLineDash([6,5]);ctx.strokeStyle='rgba(84,214,140,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,top);ctx.lineTo(x1,top);ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle='#54d68c';ctx.font='11px ui-monospace,Menlo,Consolas,monospace';ctx.fillText('DESIGN ELEVATION',x0+4,top-6);
+ // screed machine: body on right of head (rides the base ahead), boom back to head
+ var bx=Math.min(W-40,head+70),by=top-46;
+ ctx.fillStyle='#f2a93b';ctx.fillRect(bx-22,by,52,26);ctx.fillStyle='#1b2836';ctx.fillRect(bx-16,by+26,12,12);ctx.fillRect(bx+12,by+26,12,12);
+ ctx.strokeStyle='#f2a93b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(bx-20,by+8);ctx.lineTo(head+4,top-14);ctx.stroke();
+ // head
+ var jit=p>0&&p<1?Math.sin(t*9)*1.2:0;ctx.fillStyle='#e8eef4';ctx.fillRect(head-6,top-14+jit,22,12);
+ // mast + prism
+ ctx.strokeStyle='#e8eef4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(head+5,top-14+jit);ctx.lineTo(head+5,top-70);ctx.stroke();
+ ctx.fillStyle='#4cc3f5';ctx.beginPath();ctx.arc(head+5,top-74,5,0,7);ctx.fill();
+ // total station
+ var sx=W-50,sy=34;ctx.strokeStyle='#8aa0b5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx,sy+18);ctx.lineTo(sx-12,sy+54);ctx.moveTo(sx,sy+18);ctx.lineTo(sx+12,sy+54);ctx.stroke();
+ ctx.fillStyle='#e8eef4';ctx.fillRect(sx-9,sy,18,18);ctx.fillStyle='#4cc3f5';ctx.fillRect(sx-5,sy+5,10,6);
+ // beam
+ var locked=t>.9;ctx.strokeStyle=locked?'rgba(255,90,90,.9)':'rgba(255,90,90,.35)';ctx.lineWidth=1.3;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(sx,sy+8);
+ if(locked)ctx.lineTo(head+5,top-74);else ctx.lineTo(sx-60-Math.sin(t*8)*40,sy+80);ctx.stroke();ctx.setLineDash([]);
+ tr.textContent=locked?'Autolock · locked':'Autolock · searching';
+ of.textContent=(p>0&&p<1?(jit>=0?'+':'-')+Math.abs(jit/400).toFixed(3):'+0.000')+' ft';
+ var q=Math.round(p*100);gf.style.width=q+'%';gl.style.width=q+'%';
+ ff.textContent=p<1?(p>0?'screeding':'placing'):'in tolerance';fl.textContent=ff.textContent;
+ ok.classList.toggle('on',p>=1);
+ requestAnimationFrame(frame);}
+function start(){t0=performance.now();run=true;root.classList.add('go');}
+document.getElementById('sfrp').addEventListener('click',start);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){start();io.disconnect();}},{threshold:.3});io.observe(root);}
+setTimeout(function(){if(!run)start();},4000);
+requestAnimationFrame(frame);
+})();
+</script>
+</div>
+</body></html>

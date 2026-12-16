@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Levi Stoddard | Construction × Software × AI</title>
+<meta name="claude:search" content="A one-page dark portfolio site for a construction professional turned software seller and AI tool builder. Visitors move a pointer over an animated survey mesh, open pop-up role stories with photos, browse a grid of software projects and spin a credentials wheel, scroll a laser screed across the timeline, type commands into a terminal, see a live GitHub commit chart and pick pre-written questions to answer. Looks like a jobsite survey screen with cyan grid lines and orange shot points.">
+<meta name="description" content="17 years building. 7 years selling software to contractors. Now I build AI tools for the jobsite.">
+<style>
+:root{--bg:#0b111a;--bg2:#0e1621;--ln:#1c2a3a;--ln2:#2c4258;--cy:#4cc3f5;--or:#f2a93b;--gr:#54d68c;--tx:#e8eef5;--mu:#8ea3b8;--mono:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;--sans:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--sans);overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--or);color:#111}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.k{font:600 12px/1 var(--mono);letter-spacing:.18em;color:var(--or);text-transform:uppercase}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.1;margin:14px 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:18px;max-width:720px}
+section{position:relative;padding:110px 0}
+.grid-bg{background-image:linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px);background-size:44px 44px}
+
+/* nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--or));z-index:60;box-shadow:0 0 12px var(--or)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.s{background:rgba(11,17,26,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--ln)}
+nav .wrap{display:flex;align-items:center;height:66px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.logo i{width:30px;height:30px;border:2px solid var(--or);border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--mono);font-style:normal;color:var(--or);position:relative}
+.logo i:after{content:"";position:absolute;inset:-6px;border:1px dashed rgba(76,195,245,.5);border-radius:50%;animation:spin 14s linear infinite}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--mu);font-size:14.5px;transition:color .2s}
+nav ul a:hover,nav ul a.on{color:var(--tx)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--ln2);background:rgba(14,22,33,.7);color:var(--tx);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s,background .2s;will-change:transform}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 0 4px rgba(76,195,245,.1)}
+.btn.p{background:var(--or);border-color:var(--or);color:#141414}
+.btn.p:hover{box-shadow:0 0 0 5px rgba(242,169,59,.2),0 8px 30px rgba(242,169,59,.35)}
+nav .btn{padding:9px 16px;font-size:14px}
+@media(max-width:760px){nav ul{display:none}nav .btn{margin-left:0}}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 90px;overflow:hidden}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+#hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
+#hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.35fr .65fr;gap:40px;align-items:center;width:100%}
+.hello{font:500 14px/1 var(--mono);color:var(--cy);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.hello b{width:8px;height:8px;border-radius:50%;background:var(--gr);box-shadow:0 0 10px var(--gr);animation:pulse 1.8s infinite}
+h1{font-size:clamp(36px,5vw,62px);line-height:1.05;margin:20px 0 16px;letter-spacing:-.02em}
+h1 .hl{background:linear-gradient(90deg,var(--or),#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roles{font:600 clamp(17px,2vw,22px)/1.3 var(--mono);color:var(--cy);min-height:1.4em}
+.roles .cur{display:inline-block;width:10px;background:var(--cy);margin-left:3px;animation:blink 1s steps(1) infinite}
+.act{margin:16px 0 24px;color:var(--mu);font-size:17px;max-width:600px}
+.act b{color:var(--tx);font-weight:600}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.reticle{justify-self:center;width:min(340px,80vw);aspect-ratio:1;position:relative}
+.reticle svg{width:100%;height:100%;overflow:visible}
+.ro{transform-origin:50% 50%;animation:spin 40s linear infinite}
+.ro2{transform-origin:50% 50%;animation:spin 22s linear infinite reverse}
+.readout{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font:500 12px/1.6 var(--mono);color:var(--mu);text-align:center;white-space:nowrap}
+.readout span{color:var(--or)}
+.scrolldown{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:3;font:500 11px/1 var(--mono);letter-spacing:.2em;color:#5d7389;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrolldown i{width:22px;height:34px;border:2px solid #3a5269;border-radius:12px;position:relative}
+.scrolldown i:after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--or);animation:wheel 1.6s infinite}
+@media(max-width:900px){#hero .wrap{grid-template-columns:1fr}.reticle{width:220px;justify-self:start}}
+
+/* stats */
+#stats{padding:0;margin-top:-40px;z-index:3}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ln2);border-radius:16px;background:rgba(14,22,33,.85);backdrop-filter:blur(8px);overflow:hidden}
+.st{padding:28px 24px;border-right:1px solid var(--ln);position:relative;overflow:hidden}
+.st:last-child{border-right:0}
+.st:before{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--or);transition:width 1.2s ease .2s}
+.st.in:before{width:100%}
+.st .n{font:700 clamp(30px,3.4vw,44px)/1 var(--sans);letter-spacing:-.02em}
+.st .n small{font-size:.55em;color:var(--or);margin-left:2px}
+.st .l{color:var(--mu);font-size:14px;margin-top:10px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.st:nth-child(2){border-right:0}.st:nth-child(-n+2){border-bottom:1px solid var(--ln)}}
+
+/* timeline */
+.tl{position:relative;margin-top:60px}
+.tl .rail{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ln)}
+.tl .rail i{position:absolute;left:0;top:0;width:100%;height:0;background:linear-gradient(var(--cy),var(--or));box-shadow:0 0 12px rgba(242,169,59,.6)}
+.job{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:70px}
+.job .pin{position:absolute;left:50%;top:36px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--ln2);z-index:2;transition:border-color .4s,box-shadow .4s}
+.job.in .pin{border-color:var(--or);box-shadow:0 0 0 6px rgba(242,169,59,.12),0 0 18px var(--or)}
+.job .yr{font:600 13px/1 var(--mono);color:var(--cy);letter-spacing:.06em;align-self:start;padding-top:38px}
+.job:nth-child(odd) .yr{text-align:right;order:1}
+.job:nth-child(odd) .card{order:2}
+.job:nth-child(even) .yr{order:2}
+.card{background:var(--bg2);border:1px solid var(--ln2);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;transform-style:preserve-3d;will-change:transform;text-align:left;color:inherit;font:inherit;padding:0;width:100%}
+.card:hover{border-color:var(--or);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.card .im{aspect-ratio:16/9;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .im img{transform:scale(1.05)}
+.card .im em{position:absolute;right:12px;top:12px;font:600 11px/1 var(--mono);font-style:normal;letter-spacing:.08em;background:rgba(11,17,26,.85);border:1px solid var(--ln2);padding:7px 10px;border-radius:20px;color:var(--or)}
+.card .bd{padding:20px 22px 22px}
+.card h3{margin:0 0 4px;font-size:21px}
+.card .ro3{font:500 13px/1.4 var(--mono);color:var(--mu)}
+.card p{margin:12px 0 14px;color:#c3d0dd;font-size:15px}
+.card .more{font-weight:600;color:var(--or);font-size:14px}
+@media(max-width:860px){.tl .rail{left:12px}.job{grid-template-columns:1fr;gap:12px;padding-left:40px}.job .pin{left:12px}.job .yr,.job:nth-child(odd) .yr{text-align:left;order:1!important;padding-top:6px}.job .card{order:2!important}}
+
+/* frames */
+.frame{border:1px solid var(--ln2);border-radius:18px;overflow:hidden;background:var(--bg);margin-top:40px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.frame iframe{display:block;width:100%;border:0}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.shot{border:1px solid var(--ln2);border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--bg2);padding:0}
+.shot img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s,filter .3s;filter:saturate(.85)}
+.shot:hover img{transform:scale(1.06);filter:none}
+.pcard{display:flex;flex-direction:column;gap:10px}
+.pcard h4{margin:4px 0 0;font:600 16px/1.25 var(--sans);color:var(--tx)}
+.pcard p{margin:0;font-size:14px;line-height:1.5;color:var(--mu);flex:1}
+.pcard a{font:600 12px/1 var(--mono);color:var(--or);text-decoration:none;letter-spacing:.04em}
+.pcard a:hover{text-decoration:underline}
+.shot span{position:absolute;left:10px;bottom:10px;font:600 11px/1 var(--mono);background:rgba(11,17,26,.85);padding:6px 9px;border-radius:6px;color:var(--tx);letter-spacing:.04em}
+@media(max-width:900px){.shots{grid-template-columns:1fr 1fr}}@media(max-width:520px){.shots{grid-template-columns:1fr}}
+
+/* contact */
+#contact{text-align:center;overflow:hidden}
+#contact h2{font-size:clamp(34px,5vw,60px)}
+.mail{display:inline-flex;align-items:center;gap:14px;margin:22px 0 30px;font:600 clamp(18px,2.4vw,26px)/1 var(--mono);color:var(--tx);text-decoration:none;border-bottom:2px solid var(--or);padding-bottom:6px}
+.links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--ln);padding:26px 0;color:#5d7389;font:500 12px/1.6 var(--mono);text-align:center}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow-y:auto;background:rgba(5,9,14,.78);backdrop-filter:blur(6px)}
+.modal.on{display:flex;animation:fade .25s}
+.mbox{width:min(900px,100%);background:var(--bg2);border:1px solid var(--ln2);border-radius:18px;overflow:hidden;animation:pop .35s cubic-bezier(.2,.9,.3,1.2);position:relative}
+.mbox .ban{aspect-ratio:3/1;background:#000}
+.mbox .ban img{width:100%;height:100%;object-fit:cover}
+.mbox .mc{padding:28px 32px 34px}
+.mbox h3{font-size:clamp(24px,3vw,32px);margin:10px 0 6px;line-height:1.15}
+.mbox .meta{font:500 13px/1.5 var(--mono);color:var(--cy)}
+.mbox .intro{color:#c3d0dd;margin:16px 0 8px}
+.mbox ul{padding:0;margin:14px 0 0;list-style:none}
+.mbox li{position:relative;padding:10px 0 10px 30px;border-top:1px solid var(--ln);color:#d5dee8;opacity:0;transform:translateY(8px);animation:rise .45s forwards}
+.mbox li:before{content:"";position:absolute;left:4px;top:18px;width:9px;height:9px;border:2px solid var(--or);transform:rotate(45deg)}
+.x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);background:rgba(11,17,26,.85);color:var(--tx);font-size:20px;cursor:pointer;z-index:2;transition:transform .2s,border-color .2s}
+.x:hover{transform:rotate(90deg);border-color:var(--or)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.gal button{padding:0;border:1px solid var(--ln2);border-radius:10px;overflow:hidden;cursor:zoom-in;background:#000}
+.gal img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .4s}
+.gal button:hover img{transform:scale(1.07)}
+.gal .wide{grid-column:1/-1}.gal .wide img{aspect-ratio:21/9}
+.cap{font-size:13px;color:var(--mu);font-style:italic;margin-top:10px}
+.mh{font:600 12px/1 var(--mono);letter-spacing:.16em;color:var(--or);margin:26px 0 4px}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:20px}
+#lb.on{display:flex;animation:fade .2s}
+#lb img{max-width:min(1400px,94vw);max-height:86vh;border-radius:8px;box-shadow:0 20px 80px #000;animation:pop .3s}
+#lb .x{position:fixed}
+#lb .nv{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #3a5269;background:rgba(11,17,26,.8);color:#fff;font-size:22px;cursor:pointer}
+#lb .pv{left:18px}#lb .nx{right:18px}
+#lb .lc{position:fixed;bottom:18px;left:0;right:0;text-align:center;font:500 13px/1.4 var(--mono);color:var(--mu)}
+/* toast */
+#toast{position:fixed;right:22px;bottom:22px;z-index:70;width:min(360px,calc(100vw - 44px));background:rgba(14,22,33,.96);border:1px solid var(--ln2);border-left:3px solid var(--or);border-radius:14px;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.55);transform:translateY(140%);opacity:0;transition:transform .55s cubic-bezier(.2,.9,.3,1.15),opacity .4s}
+#toast.on{transform:none;opacity:1}
+#toast b{display:block;font-size:15.5px;margin:6px 30px 6px 0}
+#toast p{margin:0 0 14px;color:var(--mu);font-size:14px}
+#toast .x{width:30px;height:30px;font-size:15px;right:10px;top:10px}
+#toast .btn{padding:9px 14px;font-size:14px}
+#copied{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:var(--gr);color:#08130c;font-weight:700;padding:10px 18px;border-radius:30px;z-index:95;transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+#copied.on{transform:translate(-50%,0)}
+/* cursor glow */
+#glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(76,195,245,.08),transparent 60%);transition:opacity .3s;opacity:0}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+/* scroll story: screed band + slide-in jobs */
+.slab{position:sticky;top:130px;z-index:4;height:118px;margin:34px 0 0;border:1px solid var(--ln2);border-radius:14px;background:rgba(11,17,26,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.slab canvas{width:100%;height:100%;display:block}
+.slab .lbl{position:absolute;left:14px;top:11px;font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--or)}
+.slab .rd{position:absolute;right:14px;top:9px;font:500 11px/1.5 var(--mono);color:var(--mu);text-align:right}
+.slab .rd b{color:var(--gr);font-weight:600}
+.slab .il{position:absolute;right:12px;bottom:7px;font:500 10px/1 var(--mono);color:#5d7389}
+.job.rv{transform:translateX(-90px)}
+.job.rv:nth-child(even){transform:translateX(90px)}
+.job.rv.in{transform:none}
+@media(max-width:860px){.slab{height:96px;top:122px}.job.rv,.job.rv:nth-child(even){transform:translateX(40px)}}
+/* terminal */
+.term{margin-top:36px;border:1px solid var(--ln2);border-radius:14px;background:#070c12;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;font:14px/1.6 var(--mono)}
+.tbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--ln);background:#0d1520}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#e5534b}.tbar i:nth-child(2){background:#e3b341}.tbar i:nth-child(3){background:#57ab5a}
+.tbar span{margin-left:10px;color:var(--mu);font-size:12px}
+.tout{height:360px;overflow-y:auto;padding:16px 18px 4px;color:#cfdbe7;white-space:pre-wrap;word-break:break-word}
+.tout .c{color:var(--tx)}.tout .c b{color:var(--gr);font-weight:500}
+.tout .o{color:#a9bccf}.tout .h{color:var(--or)}.tout .y{color:var(--cy)}.tout .e{color:#e5534b}
+.tout a{color:var(--cy)}
+.tin{display:flex;align-items:center;gap:10px;padding:8px 18px 16px}
+.tin label{color:var(--gr);white-space:nowrap}
+.tin input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--tx);font:inherit;caret-color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips button{font:500 13px/1 var(--mono);color:var(--mu);background:var(--bg2);border:1px solid var(--ln2);border-radius:20px;padding:9px 13px;cursor:pointer;transition:all .2s}
+.chips button:hover{color:var(--tx);border-color:var(--or)}
+@media(max-width:760px){#field iframe{height:960px!important}#ask iframe{height:820px!important}.tout{height:300px}}
+/* face follows the cursor */
+.reticle .lock{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font:600 10px/1 var(--mono);letter-spacing:.18em;color:var(--gr);opacity:0;transition:opacity .3s}
+.reticle.trk .lock{opacity:1}
+/* ask bar in the hero */
+.askbar{margin-top:26px;border:1px solid var(--ln2);border-radius:14px;background:rgba(14,22,33,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 14px 12px;max-width:640px}
+.askbar .ah{display:flex;align-items:center;gap:9px;font:600 11px/1 var(--mono);letter-spacing:.16em;color:var(--cy)}
+.askbar .ah b{width:7px;height:7px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:pulse 1.6s infinite}
+.askbar .aq{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.askbar button{font:500 13.5px/1.25 var(--sans);color:var(--tx);background:#0b111a;border:1px solid var(--ln2);border-radius:20px;padding:8px 13px;cursor:pointer;text-align:left;transition:border-color .2s,transform .2s,background .2s}
+.askbar button:hover{border-color:var(--or);transform:translateY(-2px)}
+.askbar button.all{color:var(--or);border-style:dashed}
+/* ask drawer + launcher */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100vw);z-index:85;background:var(--bg2);border-left:1px solid var(--ln2);box-shadow:-30px 0 80px rgba(0,0,0,.55);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.3,1.05)}
+#drawer.on{transform:none}
+#drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--ln)}
+#drawer .dh b{font:600 12px/1 var(--mono);letter-spacing:.18em;color:var(--or)}
+#drawer .x{position:static}
+#drawer iframe{flex:1;width:100%;border:0;background:var(--bg)}
+#dshade{position:fixed;inset:0;z-index:84;background:rgba(5,9,14,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+#dshade.on{opacity:1;pointer-events:auto}
+#asklaunch{position:fixed;left:22px;bottom:22px;z-index:69;display:flex;align-items:center;gap:10px;font:600 14px/1 var(--sans);color:#141414;background:var(--or);border:0;border-radius:30px;padding:13px 18px;cursor:pointer;box-shadow:0 12px 34px rgba(242,169,59,.35);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+#asklaunch.on{transform:none}
+#asklaunch i{width:9px;height:9px;border-radius:50%;background:#141414;animation:pulse 1.6s infinite}
+/* contact form modal */
+.gform{width:100%;height:640px;border:0;border-radius:12px;background:#fff;margin-top:14px;display:block}
+.alt{font-size:14px;color:var(--mu);margin:14px 0 0}
+.alt a{color:var(--cy)}
+.alt button{font:600 12px/1 var(--mono);background:#0b111a;color:var(--tx);border:1px solid var(--ln2);border-radius:14px;padding:6px 10px;margin-left:6px;cursor:pointer}
+/* plan-sheet tabs */
+#work{position:relative}
+.tabs{position:sticky;top:66px;z-index:40;background:rgba(11,17,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.tabs .wrap{display:flex;align-items:center;gap:16px}
+.tb{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tb::-webkit-scrollbar{display:none}
+.tb button{position:relative;flex:none;display:flex;align-items:center;gap:8px;padding:16px 14px 15px;background:none;border:0;color:var(--mu);font:600 14px/1 var(--sans);cursor:pointer;transition:color .2s}
+.tb button i{font:600 10.5px/1 var(--mono);font-style:normal;letter-spacing:.08em;color:#5d7389;border:1px solid var(--ln2);border-radius:5px;padding:4px 5px;transition:all .2s}
+.tb button:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--or);transform:scaleX(0);transition:transform .3s}
+.tb button[hidden]{display:none}
+.tb button:hover{color:var(--tx)}
+.tb button.on{color:var(--tx)}
+.tb button.on i{color:#141414;background:var(--or);border-color:var(--or)}
+.tb button.on:after{transform:none}
+.sheet{flex:none;font:500 11px/1 var(--mono);letter-spacing:.12em;color:#5d7389}
+.sheet b{color:var(--or)}
+.deck .pnl{display:none;padding:56px 0 70px}
+.deck .pnl.on{display:block;animation:sheetin .5s cubic-bezier(.2,.8,.2,1)}
+.nxt{display:flex;justify-content:flex-end;margin-top:44px}
+.nxt button{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);color:var(--tx);background:var(--bg2);border:1px solid var(--ln2);border-radius:12px;padding:14px 18px;cursor:pointer;transition:border-color .2s,transform .2s}
+.nxt button i{font:600 11px/1 var(--mono);font-style:normal;color:var(--or)}
+.nxt button:hover{border-color:var(--or);transform:translateX(4px)}
+@keyframes sheetin{from{opacity:0;transform:translateX(26px)}}
+@media(max-width:760px){.sheet{display:none}.tb button{padding:14px 10px}.askbar button{font-size:13px}#asklaunch{left:14px;bottom:14px}}
+/* project cards: live screens, blueprint build-in, tilt and scan, GitHub stats */
+.pcard{position:relative;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.pcard .shot{position:relative}
+.pcard .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pcard .shot span{z-index:2}
+.pcard .shot:after{content:"";position:absolute;left:-10%;right:-10%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--or),transparent);box-shadow:0 0 14px 2px rgba(242,169,59,.7);opacity:0;z-index:3;pointer-events:none}
+.pcard:hover .shot:after{opacity:1;animation:pscan 1.6s linear infinite}
+.pcard .glare{position:absolute;inset:0;border-radius:12px;pointer-events:none;z-index:4;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.12),transparent 55%);opacity:0;transition:opacity .25s}
+.pcard:hover .glare{opacity:1}
+@keyframes pscan{0%{top:0}100%{top:100%}}
+.bpl{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;overflow:visible;opacity:0}
+.bpl rect{fill:none;stroke:var(--cy);stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1}
+.bpl text{fill:var(--cy);font:600 9px var(--mono);letter-spacing:.1em}
+.pcard.bp .bpl{animation:bpo 2.4s ease forwards;animation-delay:var(--d,0s)}
+.pcard.bp .bpl rect{animation:bpd 1s cubic-bezier(.6,0,.3,1) forwards;animation-delay:var(--d,0s)}
+.pcard.bp>:not(.bpl):not(.glare){animation:bpf .7s ease both;animation-delay:calc(var(--d,0s) + .75s)}
+@keyframes bpd{to{stroke-dashoffset:0}}
+@keyframes bpo{0%{opacity:1}70%{opacity:1}100%{opacity:.18}}
+@keyframes bpf{0%{opacity:0;filter:grayscale(1) brightness(.6);clip-path:inset(0 100% 0 0)}60%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:1;filter:none;clip-path:inset(0 0 0 0)}}
+.gst{font:500 11px/1.3 var(--mono);color:var(--mu);display:flex;flex-direction:column;gap:6px}
+.gst .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.gst b{color:var(--tx);font-size:15px;font-weight:600}
+.gst .lb{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--ln)}
+.gst .lb i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.gst .lg{display:flex;flex-wrap:wrap;gap:4px 10px}
+.gst .lg em{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.gst .lg em:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.gst .off{color:#5d7389}
+@media(prefers-reduced-motion:reduce){.pcard.bp .bpl,.pcard.bp .bpl rect,.pcard.bp>:not(.bpl):not(.glare),.pcard:hover .shot:after{animation:none}.pcard.bp .bpl{opacity:.18}.pcard.bp .bpl rect{stroke-dashoffset:0}}
+/* portrait: the eyes follow the cursor */
+#facecv{position:absolute;left:16%;top:16%;width:68%;height:68%;clip-path:circle(44.85% at 50% 50%);pointer-events:none}
+.reticle.warp #fimg{visibility:hidden}
+/* night pour */
+.ntog{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--ln2);border-radius:20px;padding:7px 12px 7px 8px;color:var(--mu);font:600 12px/1 var(--mono);letter-spacing:.06em;cursor:pointer;transition:all .25s;margin-left:auto}
+nav ul{margin-left:18px}
+.ntog i{position:relative;width:30px;height:16px;border-radius:9px;background:#1c2a3a;transition:background .3s}
+.ntog i:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--mu);transition:transform .3s,background .3s}
+.ntog:hover{color:var(--tx);border-color:var(--or)}
+body.night .ntog{color:#ffd27a;border-color:#7a5a24}
+body.night .ntog i{background:#5a3f12}
+body.night .ntog i:after{transform:translateX(14px);background:#ffd27a;box-shadow:0 0 10px #ffc35a}
+body.night{--bg:#05080c;--bg2:#0a0e14;--ln:#16202b;--ln2:#2a3340}
+body.night .grid-bg{background-image:linear-gradient(rgba(255,190,110,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,190,110,.07) 1px,transparent 1px)}
+body.night .card:hover,body.night .btn:hover{box-shadow:0 0 0 4px rgba(255,190,110,.12),0 10px 40px rgba(255,170,60,.18)}
+body.night #glow{background:radial-gradient(circle,rgba(255,196,110,.13),transparent 60%)}
+body.night .st{box-shadow:inset 0 1px 0 rgba(255,200,120,.08)}
+#nightv{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:0;transition:opacity .8s;background:radial-gradient(ellipse at 50% 30%,transparent 40%,rgba(0,0,0,.55) 100%)}
+body.night #nightv{opacity:1}
+@media(max-width:760px){.ntog span{display:none}}
+/* role match */
+#match{padding:44px 0 6px}
+.rm{border:1px solid var(--ln2);border-radius:16px;background:var(--bg2);padding:20px 22px}
+.rm .rh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rm .rh .k{margin-right:6px}
+.rm .rc{display:flex;flex-wrap:wrap;gap:8px}
+.rm .rc button{font:600 13.5px/1 var(--sans);color:var(--tx);background:#0b111a;border:1px solid var(--ln2);border-radius:20px;padding:10px 14px;cursor:pointer;transition:all .2s}
+.rm .rc button:hover{border-color:var(--or)}
+.rm .rc button.on{background:var(--or);border-color:var(--or);color:#141414}
+.rm .rb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.rm .rb.on{grid-template-rows:1fr}
+.rm .rb>div{overflow:hidden}
+.rm .fit{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding-top:18px}
+.rm .fit div{border:1px solid var(--ln);border-left:3px solid var(--or);border-radius:10px;padding:12px 14px;background:#0b111a;font-size:14.5px;color:#d5dee8;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.rm .rb.on .fit div{opacity:1;transform:none}
+.rm .fit b{display:block;font:600 11px/1.2 var(--mono);letter-spacing:.1em;color:var(--or);margin-bottom:6px}
+.rm .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:14px;color:var(--mu);align-items:center}
+.rm .go button{font:600 13px/1 var(--sans);background:none;border:1px solid var(--ln2);color:var(--cy);border-radius:8px;padding:8px 11px;cursor:pointer}
+.rm .go button:hover{border-color:var(--cy)}
+.job.hit .card{border-color:var(--or);box-shadow:0 0 0 3px rgba(242,169,59,.25),0 18px 50px rgba(242,169,59,.18)}
+.job.dim .card{opacity:.45;filter:saturate(.4)}
+.job .card{transition:transform .25s,border-color .25s,box-shadow .25s,opacity .4s,filter .4s}
+.tb button.hit:before{content:"";position:absolute;top:9px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+/* pour mode */
+#pour{position:fixed;inset:0;z-index:120;pointer-events:none;display:none}
+#pour.on{display:block}
+#pour canvas{width:100%;height:100%;display:block}
+#pourmsg{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:121;font:700 clamp(22px,3.4vw,40px)/1.15 var(--sans);text-align:center;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:0;transition:opacity .5s;pointer-events:none}
+#pourmsg small{display:block;font:600 12px/1.6 var(--mono);letter-spacing:.16em;color:var(--gr);margin-top:10px}
+#pourmsg.on{opacity:1}
+.phint{color:#5d7389}
+.phint b{color:var(--or);font-weight:600;cursor:pointer}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes blink{50%{opacity:0}}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* compact job cards that grow on hover and open in place */
+.job{gap:44px;margin-bottom:22px}
+.job .pin{top:30px}
+.job .yr{padding-top:32px}
+.tl{margin-top:44px}
+.job .jc{transform-origin:center;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .4s,filter .4s}
+.job .jc:hover{transform:scale(1.035);border-color:var(--or);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.job .jc.open{transform:none;border-color:var(--or)}
+.jc .jt{display:grid;grid-template-columns:118px 1fr 26px;align-items:center;gap:16px;width:100%;padding:10px 16px 10px 10px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.jc .jt:focus-visible{outline:2px solid var(--or);outline-offset:-2px;border-radius:16px}
+.jc .jt .im{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;transition:opacity .35s,transform .35s}
+.jc .jt .im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.jc:hover .jt .im img{transform:scale(1.08)}
+.jc.open .jt .im{opacity:0;transform:scale(.8)}
+.jc .bd{display:block;padding:0}
+.jc .bd em{display:inline-block;font:600 10px/1 var(--mono);font-style:normal;letter-spacing:.1em;color:var(--or);margin-bottom:6px}
+.jc h3{margin:0 0 3px;font-size:17px;line-height:1.25}
+.jc .ro3{display:block;font:500 12px/1.35 var(--mono);color:var(--mu)}
+.jc .chev{width:26px;height:26px;border:1px solid var(--ln2);border-radius:50%;position:relative;transition:transform .35s,border-color .25s}
+.jc .chev:before,.jc .chev:after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.6px;margin:-.8px 0 0 -5px;background:var(--or);transition:transform .35s}
+.jc .chev:after{transform:rotate(90deg)}
+.jc.open .chev{transform:rotate(180deg);border-color:var(--or)}
+.jc.open .chev:after{transform:rotate(0)}
+.jc .jx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.jc.open .jx{grid-template-rows:1fr}
+.jc .jxi{overflow:hidden;min-height:0;padding:0 18px}
+.jc.open .jxi{padding:0 18px 18px}
+.jc .jxi .big{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-top:2px;opacity:0;transform:scale(.96);transition:opacity .45s .1s,transform .45s .1s}
+.jc.open .jxi .big{opacity:1;transform:none}
+.jc .jxi p{margin:14px 0 8px;color:#c3d0dd;font-size:15px}
+.jc .jxi ul{margin:0 0 14px;padding-left:18px;color:#aebdcc;font-size:14px}
+.jc .jxi li{margin:5px 0}
+.jc .jxi .more{font:600 14px/1 inherit;font-family:inherit;color:var(--or);background:none;border:1px solid var(--ln2);border-radius:20px;padding:9px 14px;cursor:pointer}
+.jc .jxi .more:hover{border-color:var(--or)}
+@media(max-width:860px){.job{gap:8px;margin-bottom:14px}.job .yr,.job:nth-child(odd) .yr{padding-top:4px}.job .pin{top:8px}.jc .jt{grid-template-columns:84px 1fr 26px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.job .jc:hover{transform:none}.jc .jx,.jc .jxi .big,.jc .jt .im{transition:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="glow"></div>
+
+<nav id="nav"><div class="wrap">
+ <a class="logo" href="#hero"><i>LS</i>Levi Stoddard</a>
+ <button class="ntog" id="ntog" type="button" aria-pressed="false" title="Night pour"><i></i><span>NIGHT POUR</span></button>
+ <ul><li><a href="#story">Experience</a></li><li><a href="#field">Jobsite tech</a></li><li><a href="#projects">AI projects</a></li><li><a href="#certs">Credentials</a></li><li><a href="#ask">Ask me</a></li><li><a href="#contact">Contact</a></li></ul>
+ <a class="btn p mag" href="mailto:levistoddard@yahoo.com" data-contact>Email me</a>
+</div></nav>
+
+<header id="hero">
+ <canvas id="mesh" aria-hidden="true"></canvas>
+ <div class="wrap">
+  <div>
+   <div class="hello rv"><b></b>LEVI STODDARD · CONSTRUCTION × SOFTWARE × AI</div>
+   <h1 class="rv d1">17 years building.<br>7 years selling software to contractors.<br><span class="hl">Now I build AI tools for the jobsite.</span></h1>
+   <div class="roles rv d2" aria-label="Construction tech sales, sales engineering, BIM/VDC, project engineering, AI solutions"><span id="role"></span><span class="cur">&nbsp;</span></div>
+   <p class="act rv d2">Open to <b>construction tech sales, sales engineering, BIM/VDC and AI solutions</b> roles, remote or in Florida.</p>
+   <div class="cta rv d3">
+    <a class="btn p mag" href="mailto:levistoddard@yahoo.com" data-contact>Email me →</a>
+    <a class="btn mag" href="assets/levi-stoddard-resume.pdf" download="Levi-Stoddard-Resume.pdf" data-resume>Download resume ↓</a>
+    <a class="btn mag" href="#projects">See what I'm building</a>
+   </div>
+   <div class="askbar rv d3" id="askbar"><div class="ah"><b></b>ASK ME A QUESTION</div><div class="aq">
+    <button type="button" data-ask="0">What roles are you looking for?</button>
+    <button type="button" data-ask="1">Why go from construction into software?</button>
+    <button type="button" data-ask="4">What are you building now?</button>
+    <button type="button" data-ask="5">How do I get in touch?</button>
+    <button type="button" class="all" data-ask="-1">All questions →</button>
+   </div></div>
+  </div>
+  <div class="reticle rv d2" role="img" aria-label="Photo of Levi Stoddard">
+   <div class="lock">● TRACKING</div>
+   <svg viewBox="0 0 200 200">
+    <g id="rings"><g class="ro"><circle cx="100" cy="100" r="92" fill="none" stroke="#2c4258" stroke-width="1" stroke-dasharray="2 6"/>
+     <g stroke="#4cc3f5" stroke-width="1.2"><line x1="100" y1="4" x2="100" y2="16"/><line x1="100" y1="184" x2="100" y2="196"/><line x1="4" y1="100" x2="16" y2="100"/><line x1="184" y1="100" x2="196" y2="100"/></g></g>
+    <g class="ro2"><circle cx="100" cy="100" r="72" fill="none" stroke="#f2a93b" stroke-width="1.4" stroke-dasharray="40 14 4 14"/></g></g>
+    <defs><clipPath id="hc"><circle cx="100" cy="100" r="61"/></clipPath><radialGradient id="hlg" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="100" cy="100" r="62.5" fill="rgba(14,22,33,.85)" stroke="#4cc3f5" stroke-width="1"/>
+    <g clip-path="url(#hc)"><image id="fimg" href="assets/headshot.jpg" x="32" y="32" width="136" height="136" preserveAspectRatio="xMidYMid slice"/><circle id="fhl" cx="100" cy="100" r="61" fill="url(#hlg)"/></g>
+    <circle id="shot" cx="100" cy="100" r="3" fill="#f2a93b"/>
+   </svg>
+   <canvas id="facecv" aria-hidden="true"></canvas>
+   <div class="readout">HZ <span id="hz">000°00'00"</span> · EL <span id="el">100.00</span></div>
+  </div>
+ </div>
+ <a class="scrolldown" href="#story"><i></i>SCROLL</a>
+</header>
+
+<section id="stats"><div class="wrap">
+ <div class="stats">
+  <div class="st rv"><div class="n"><span data-c="24">0</span><small>yrs</small></div><div class="l">across construction and tech</div></div>
+  <div class="st rv d1"><div class="n"><small style="margin:0 2px 0 0">$</small><span data-c="50">0</span><small>M+</small></div><div class="l">in contracts delivered</div></div>
+  <div class="st rv d2"><div class="n"><span data-c="0" data-t="0→1">0</span></div><div class="l">built a sales function from zero</div></div>
+  <div class="st rv d3"><div class="n"><span data-c="4">0</span></div><div class="l">working AI projects</div></div>
+ </div>
+</div></section>
+
+<section id="match"><div class="wrap">
+ <div class="rm rv" id="rm">
+  <div class="rh"><div class="k">Hiring for</div><div class="rc" role="group" aria-label="Pick a role">
+   <button type="button" data-role="se">Sales engineer</button><button type="button" data-role="sales">Construction tech sales</button><button type="button" data-role="bim">BIM / VDC</button><button type="button" data-role="pe">Project engineer</button><button type="button" data-role="ai">AI solutions</button>
+  </div></div>
+  <div class="rb" id="rmb"><div><div class="fit" id="rmfit"></div><div class="go" id="rmgo"></div></div></div>
+ </div>
+</div></section>
+
+<div id="work">
+<div class="tabs"><div class="wrap"><div class="tb" role="tablist" aria-label="Sections of the site">
+  <button type="button" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story">Experience</button>
+  <button type="button" role="tab" id="tab-field" aria-controls="field" aria-selected="false" tabindex="-1" data-tab="field">Jobsite tech</button>
+  <button type="button" role="tab" id="tab-projects" aria-controls="projects" aria-selected="false" tabindex="-1" data-tab="projects">AI projects</button>
+  <button type="button" role="tab" id="tab-certs" aria-controls="certs" aria-selected="false" tabindex="-1" data-tab="certs">Credentials</button>
+  <button type="button" role="tab" id="tab-ask" aria-controls="ask" aria-selected="false" tabindex="-1" data-tab="ask">Ask me</button>
+  <button type="button" role="tab" id="tab-term" aria-controls="term" aria-selected="false" tabindex="-1" data-tab="term" hidden>Terminal</button>
+ </div></div></div>
+<div class="deck">
+<section id="story" class="grid-bg pnl" role="tabpanel" aria-labelledby="tab-story"><div class="wrap">
+ <div class="k rv">Experience</div>
+ <h2 class="rv">From the jobsite to the sales call</h2>
+ <p class="lead rv">I spent 17 years building: running concrete crews, laying out sites with robotic total stations, and coordinating BIM on military and commercial renovations. Then I spent 7 years selling software, mostly to construction firms. Now I build AI tools for the jobsite. Scroll to screed the slab. Each job slides in as the screed passes, and you can click any role to open it.</p>
+ <div class="slab" aria-hidden="true"><canvas id="slabc"></canvas><div class="lbl">SCREED PASS · <span id="slabyr">1999</span></div><div class="rd">PASS <b id="slabp">0%</b><br>BEHIND THE HEAD: <b>FLAT</b></div><div class="il">Illustration</div></div>
+ <div class="tl" id="tl"><div class="rail"><i id="railfill"></i></div></div>
+</div></section>
+
+<section id="field" class="pnl" role="tabpanel" aria-labelledby="tab-field"><div class="wrap">
+ <div class="k rv">In the field</div>
+ <h2 class="rv">Superflat floors, guided by survey</h2>
+ <p class="lead rv">At Stoddard Construction a Trimble robotic total station locked onto the laser screed head and held it to the 3D model, so the slab came in flat and level. Press Replay to watch another pass.</p>
+ <div class="frame rv"><iframe src="superflat.html" title="Superflat floor animation" loading="lazy" style="height:600px"></iframe></div>
+</div></section>
+
+<section id="projects" class="pnl" role="tabpanel" aria-labelledby="tab-projects"><div class="wrap">
+ <div class="k rv">What I'm building now</div>
+ <h2 class="rv">Four working AI projects</h2>
+ <p class="lead rv">I set the design, the rules and the tests, and AI coding tools do the implementation. Click a screen to enlarge it, and every card links to the code.</p>
+ <div class="shots rv" id="shots"></div>
+</div></section>
+
+
+<section id="certs" class="grid-bg pnl" role="tabpanel" aria-labelledby="tab-certs"><div class="wrap">
+ <div class="k rv">Education and credentials</div>
+ <h2 class="rv">Always learning the next tool</h2>
+ <p class="lead rv">BBA from Boise State University (2003), plus credentials in construction safety, AI, networking and security. Drag the wheel and click a badge to verify it.</p>
+ <div class="frame rv"><iframe src="certs.html" title="Credentials wheel" loading="lazy" style="height:500px"></iframe></div>
+</div></section>
+
+<section id="ask" class="pnl" role="tabpanel" aria-labelledby="tab-ask"><div class="wrap">
+ <div class="k rv">Ask me</div>
+ <h2 class="rv">Pick a question</h2>
+ <div class="frame rv"><iframe src="qa.html" title="Questions and answers" loading="lazy" style="height:470px"></iframe></div>
+</div></section>
+</div>
+</div>
+
+<section id="term" class="grid-bg pnl" role="tabpanel" aria-labelledby="tab-term"><div class="wrap">
+ <div class="k rv">Try the terminal</div>
+ <h2 class="rv">Type a command</h2>
+ <p class="lead rv">Type <b>help</b> to see what it knows, or tap a command below.</p>
+ <div class="term rv">
+  <div class="tbar"><i></i><i></i><i></i><span>levi@jobsite: ~</span></div>
+  <div class="tout" id="tout" aria-live="polite"></div>
+  <form class="tin" id="tform" autocomplete="off"><label for="tcmd">levi@jobsite:~$</label><input id="tcmd" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Terminal command"></form>
+ </div>
+ <div class="chips rv" id="tchips"></div>
+</div></section>
+<section id="contact" class="grid-bg"><div class="wrap">
+ <div class="k rv">Contact</div>
+ <h2 class="rv">Let's put better tools on the jobsite.</h2>
+ <p class="lead rv" style="margin:0 auto">Open to construction tech sales, sales engineering, BIM/VDC and AI solutions roles, remote or in Florida.</p>
+ <div class="rv"><a class="mail" href="mailto:levistoddard@yahoo.com">levistoddard@yahoo.com</a></div>
+ <div class="links rv">
+  <a class="btn p mag" href="mailto:levistoddard@yahoo.com" data-contact>Send me a message</a>
+  <a class="btn mag" href="assets/levi-stoddard-resume.pdf" download="Levi-Stoddard-Resume.pdf" data-resume>Download resume ↓</a>
+  <button class="btn mag" id="copy" type="button">Copy email</button>
+  <a class="btn mag" href="https://www.linkedin.com/in/levi-stoddard/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a class="btn mag" href="https://github.com/levi-stoddard" target="_blank" rel="noopener">GitHub ↗</a>
+ </div>
+</div></section>
+
+<footer>© 2026 Levi Stoddard · Project screens marked "illustration" show demo data, not real customers<br><span class="phint">Psst. Type <b id="pourhint">pour</b> anywhere on this page, or <a href="#term" style="color:inherit"><b>term</b></a> for a terminal.</span></footer>
+<div id="nightv"></div>
+<div id="pour" aria-hidden="true"><canvas id="pourc"></canvas></div><div id="pourmsg" role="status"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="mbox"><button class="x" data-close aria-label="Close">✕</button><div id="mbody"></div></div></div>
+<div id="lb" role="dialog" aria-modal="true"><button class="x" data-lbclose aria-label="Close">✕</button><button class="nv pv" aria-label="Previous">‹</button><img alt=""><button class="nv nx" aria-label="Next">›</button><div class="lc"></div></div>
+<div id="toast" role="status"><button class="x" data-tclose aria-label="Dismiss">✕</button><div class="k">Hiring?</div><b>Building or selling tech for contractors?</b><p>I've been the superintendent, the BIM coordinator and the salesperson. Let's talk.</p><a class="btn p" href="mailto:levistoddard@yahoo.com" data-contact>Send me a message</a></div>
+<div id="copied">Email copied</div>
+<div id="dshade" data-dclose></div>
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Ask Levi"><div class="dh"><b>ASK LEVI</b><button class="x" type="button" data-dclose aria-label="Close">✕</button></div><iframe id="dqa" title="Ask Levi a question" data-src="qa.html"></iframe></aside>
+<button id="asklaunch" type="button" data-ask="-1"><i></i>Ask Levi</button>
+
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+
+/* ---------- data ---------- */
+var A='assets/';
+var JOBS=[
+{id:'software',yr:'MAR 2025 – NOW',co:'Independent Software Projects',role:'Builder',tag:'NOW',
+ sum:'AI tools for construction, federal contracting and marine telemetry. I set the design, the rules and the tests, and AI coding tools do the implementation.',
+ head:'Building AI tools for the jobsite',meta:'Independent | March 2025 to now',
+ intro:'Four working projects, each with its code on GitHub.',
+ pts:['GovCon Scout: finds federal bids worth chasing, rebuilt as deterministic, tested Python.','Engineering HQ: a control plane where AI agents suggest changes, a person signs off, and every step lands in an audit log.','ForgeX + KELQOR: a work-order platform for automation jobs at a fixed price, with spending caps on every order.','Binnacle Connect: live marine telemetry in a Flutter app, covered by 30 test suites.'],emb:['software.html',560,'WHAT I\'VE BUILT'],link:['#projects','See the projects →']},
+{id:'avidia',yr:'MAY 2018 – MAR 2025',co:'Avidia VDI',role:'Business Development Specialist',tag:'SALES',
+ sum:'Built the sales function from zero and ran my own discovery and demos. 8 of 10+ key accounts were construction firms.',
+ head:'Building a sales function from zero',meta:'Business Development Specialist | Meridian, Idaho (hybrid) | May 2018 to March 2025',
+ intro:'Avidia sells virtual desktop infrastructure (VDI), which cuts down the company data kept on laptops. I built its sales function and ran my own discovery and demos, with no sales engineer.',
+ pts:['Built the pipeline, CRM, demos and proofs of concept from scratch.','Won 10+ key accounts, 8 of them construction companies, including a design-build contractor with 250+ employees and multiple active DoD jobsites.','Ran consultative sales cycles of 3 to 18 months.','Built HubSpot and Meta lead automation that raised inbound leads 66% and lead-to-opportunity conversion 40%.','Ran a sales-enablement program that lifted team performance about 20%.','Added 4 healthcare groups starting in 2024, backed by IBM Security sales credentials.'],emb:['avidia.html',600,'HOW IT WORKED']},
+{id:'hd-supply',yr:'APR 2016 – MAR 2018',co:'HD Supply Interior Solutions',role:'Sales Specialist',tag:'SALES',
+ sum:'Promoted from Sales Associate. Won 14 new hotel and management-company contracts and $1.5M in sales in year one.',
+ head:'Opening doors in hospitality',meta:'Sales Specialist | Portland, Oregon | April 2016 to March 2018',
+ intro:'At HD Supply Interior Solutions I was promoted from Sales Associate to Sales Specialist, selling to hotels and hotel management companies across the Pacific Northwest.',
+ pts:['Won 14 new hotel and management-company contracts in my first year, across Pacific Northwest hospitality properties.','Brought in $1.5M in sales in year one, and $1.6M in year two.','Raised cross-sell and upsell 25%.'],emb:['hdsupply.html',560,'SALES BY YEAR']},
+{id:'idaho-stage',yr:'JUN 2008 – APR 2016',co:'Idaho Stage Construction',role:'Superintendent, then Project Engineer / BIM Coordinator',tag:'BUILD',
+ sum:'10+ military and commercial renovations under $50M+ in performance-based contracts, all under budget.',
+ head:'From the slab to the model',meta:'Superintendent, then Project Engineer / BIM Coordinator | Idaho and Seattle | June 2008 to April 2016',
+ intro:'At Idaho Stage I started as the concrete and masonry superintendent, helping supervise MEP, then moved into project engineering and BIM coordination on military and commercial renovations.',
+ pts:['Delivered 10+ military and commercial renovations under $50M+ in performance-based contracts, all under budget.','Projects included Naval Base Kitsap, under Department of Defense security protocols, and a 300+ unit multifamily remodel and addition.','Ran site layout with a Topcon GPT-9000A robotic total station.','Coordinated BIM models in Revit and managed RFIs and submittals in Procore.'],
+ gal:['stoddard-steel-2.jpg','stoddard-steel-3.jpg','stoddard-steel-1.jpg']},
+{id:'stoddard',yr:'1999 – 2008',co:'Stoddard Construction',role:'Project Superintendent',tag:'BUILD',
+ sum:'Superflat floors held to FF/FL tolerances, a 3D-guided laser screed, and site layout with robotic total stations.',
+ head:'Superflat floors, guided by survey',meta:'Project Superintendent | 1999 to 2008',
+ intro:'At Stoddard Construction I supervised concrete work and site layout, using robotic total stations to turn survey points into 3D models that guided the pours.',
+ pts:['Placed superflat floors held to FF/FL flatness and levelness tolerances.','Ran a laser screed, 3D-guided by a Trimble 5600 DR200+ robotic total station with Autolock and an early Trimble ATS.','Ran site layout with a Topcon GPT-8200A robotic total station, meshing elevation points into 3D surface models for the screed, formwork layout and elevation markers.','Built 3D, 2D and flat concrete paving and ran concrete riding machines.','Supervised large pours, several of them over 600 yards. The largest was 960 yards, with 22 hours of pouring and finishing the slab.'],
+ gal:['stoddard-night-pour.jpg','stoddard-drone-3.jpg','stoddard-drone-1.jpg','stoddard-drone-2.jpg']}
+];
+var SHOTS=[['mock-govcon-scout.jpg','GovCon Scout · illustration, demo data'],['mock-engineering-hq.jpg','Engineering HQ · real demo output'],['mock-forgex-kelqor.jpg','ForgeX + KELQOR · illustration, demo data'],['mock-binnacle-connect.jpg','Binnacle Connect · real app screens, demo mode']];
+
+/* ---------- timeline ---------- */
+var tl=$('#tl');
+JOBS.forEach(function(j,i){
+ var d=document.createElement('div');d.className='job rv';
+ d.innerHTML='<div class="pin"></div><div class="yr">'+j.yr+'</div><div class="card jc"><button class="jt" type="button" aria-expanded="false" data-jx="'+i+'"><span class="im"><img src="'+A+'role-'+j.id+'.jpg" alt="" loading="lazy"></span><span class="bd"><em>'+j.tag+'</em><h3>'+j.co+'</h3><span class="ro3">'+j.role+'</span></span><span class="chev" aria-hidden="true"></span></button><div class="jx"><div class="jxi"><img class="big" src="'+A+'role-'+j.id+'.jpg" alt="" loading="lazy"><p>'+j.sum+'</p><ul>'+j.pts.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button" class="more" data-job="'+i+'">'+((j.gal||j.emb)?'Photos, charts and the full story ↗':'The full story ↗')+'</button></div></div></div>';
+ tl.appendChild(d);
+});
+/* ---------- shots ---------- */
+var sh=$('#shots');
+var PJ=[['govcon-scout','Finds small federal buys on SAM.gov that are worth quoting, with the pricing math and compliance check shown.'],['engineering-hq','Lets AI coding agents do the work while a person signs off on anything that ships, spends or deletes.'],['forgex-kelqor','Sells automation work to HVAC, plumbing and electrical shops at a fixed price, with acceptance criteria written up front.'],['binnacle-connect-showcase','The phone app for a tow-sport boat\'s on-board device: secure pairing, live telemetry and video, and a clip library.']];
+SHOTS.forEach(function(s,i){var c=document.createElement('div');c.className='pcard';var b=document.createElement('button');b.className='shot';b.type='button';b.innerHTML='<img src="'+A+s[0]+'" alt="'+s[1]+'" loading="lazy"><span>'+s[1].split(' · ')[1]+'</span>';b.onclick=function(){openLB(SHOTS.map(function(x){return [A+x[0],x[1]]}),i)};c.appendChild(b);var h=document.createElement('h4');h.textContent=s[1].split(' · ')[0];c.appendChild(h);var p=document.createElement('p');p.textContent=PJ[i][1];c.appendChild(p);var a=document.createElement('a');a.href='https://github.com/levi-stoddard/'+PJ[i][0];a.target='_blank';a.rel='noopener';a.textContent='SEE THE CODE →';c.appendChild(a);sh.appendChild(c)});
+/* ---------- project cards come alive ---------- */
+var PC=$$('.pcard',sh),PCV=[],LANGC={Python:'#3572A5',TypeScript:'#3178c6',JavaScript:'#f1e05a',Dart:'#00B4AB',HTML:'#e34c26',CSS:'#7b5fc4',Shell:'#89e051',Kotlin:'#A97BFF','C++':'#f34b7d',Swift:'#F05138',Dockerfile:'#384d54',PLpgSQL:'#336790',Rust:'#dea584',Go:'#00ADD8'};
+PC.forEach(function(c,i){
+ // blueprint outline that draws itself when the sheet opens
+ var ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('class','bpl');sv.setAttribute('aria-hidden','true');
+ sv.innerHTML='<rect x="0.5" y="0.5" width="99" height="99" rx="2" pathLength="1" vector-effect="non-scaling-stroke"/>';sv.setAttribute('viewBox','0 0 100 100');sv.setAttribute('preserveAspectRatio','none');
+ c.appendChild(sv);var tg=document.createElement('div');tg.className='bplt';tg.setAttribute('aria-hidden','true');
+ tg.style.cssText='position:absolute;right:0;top:-18px;font:600 9px/1 var(--mono);letter-spacing:.12em;color:var(--cy);opacity:.7;pointer-events:none';tg.textContent='P-0'+(i+1)+' · DETAIL';c.appendChild(tg);
+ // the live screen
+ var b=$('.shot',c),cv=document.createElement('canvas');b.insertBefore(cv,b.querySelector('span'));PCV.push({cv:cv,x:cv.getContext('2d'),i:i,w:0,h:0});
+ var gl=document.createElement('i');gl.className='glare';c.appendChild(gl);
+ // tilt toward the cursor
+ if(!RM){
+  c.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform='perspective(800px) rotateX('+((.5-py)*9).toFixed(2)+'deg) rotateY('+((px-.5)*11).toFixed(2)+'deg) translateZ(6px)';c.style.setProperty('--gx',(px*100).toFixed(0)+'%');c.style.setProperty('--gy',(py*100).toFixed(0)+'%')});
+  c.addEventListener('pointerleave',function(){c.style.transform=''});
+ }
+ // live GitHub stats
+ var g=document.createElement('div');g.className='gst';g.innerHTML='<div class="row"><span><b data-cm>…</b> commits</span><span data-up></span></div><div class="lb"></div><div class="lg"></div>';
+ c.insertBefore(g,$('a',c));ghStats(PJ[i][0],g);
+});
+function bpGo(){PC.forEach(function(c,i){c.classList.remove('bp');void c.offsetWidth;c.style.setProperty('--d',(i*.18)+'s');c.classList.add('bp')})}
+function ghStats(repo,g){
+ var key='ls_gh_'+repo,cached=null;try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+ function show(d){
+  var cm=$('[data-cm]',g),n=d.commits||0,t0=performance.now();
+  (function up(t){var k=Math.min(1,(t-t0)/1100);cm.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1&&!RM)requestAnimationFrame(up);else cm.textContent=n})(t0);
+  if(d.pushed)$('[data-up]',g).textContent='updated '+new Date(d.pushed).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  var L=d.langs||{},tot=0,ks=Object.keys(L).sort(function(a,b){return L[b]-L[a]});ks.forEach(function(k){tot+=L[k]});
+  var lb=$('.lb',g),lg=$('.lg',g);
+  ks.forEach(function(k,j){var pc=L[k]/tot*100;if(pc<1.5&&j>2)return;var c=LANGC[k]||'#8ea3b8',seg=document.createElement('i');seg.style.background=c;seg.title=k+' '+pc.toFixed(1)+'%';lb.appendChild(seg);setTimeout(function(){seg.style.width=pc+'%'},80+j*90);
+   if(j<3){var e=document.createElement('em');e.style.setProperty('--c',c);e.textContent=k+' '+Math.round(pc)+'%';lg.appendChild(e)}});
+ }
+ function off(){g.innerHTML='<span class="off">Live GitHub stats load once this site is hosted.</span>'}
+ if(cached){show(cached);return}
+ var base='https://api.github.com/repos/levi-stoddard/'+repo,H={headers:{Accept:'application/vnd.github+json'}},d={};
+ var ctl=('AbortController' in window)?new AbortController():null;if(ctl){H.signal=ctl.signal;setTimeout(function(){ctl.abort()},8000)}
+ Promise.all([
+  fetch(base,H).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){d.pushed=j.pushed_at}),
+  fetch(base+'/languages',H).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){d.langs=j}),
+  fetch(base+'/commits?per_page=1',H).then(function(r){if(!r.ok)throw 0;var l=r.headers.get('Link')||'',m=l.match(/[?&]page=(\d+)>; rel="last"/);if(m){d.commits=+m[1];return}return r.json().then(function(a){d.commits=a.length})})
+ ]).then(function(){try{sessionStorage.setItem(key,JSON.stringify(d))}catch(e){}show(d)}).catch(off);
+}
+// the looping screens (illustrations with demo data)
+var BIDS=[['Nitrile gloves, 400 cases','$4,210'],['LED troffers, 120 ea','$7,880'],['Safety vests, 300 ea','$2,150'],['Ice melt, 200 bags','$3,400'],['Hard hats, 150 ea','$2,975'],['Traffic cones, 90 ea','$1,620'],['Fire extinguishers, 60','$5,340'],['Copier toner, 48 ea','$3,110']];
+function rr(x,X,y,w,h,r){x.beginPath();x.moveTo(X+r,y);x.arcTo(X+w,y,X+w,y+h,r);x.arcTo(X+w,y+h,X,y+h,r);x.arcTo(X,y+h,X,y,r);x.arcTo(X,y,X+w,y,r);x.closePath()}
+function fitPC(P){var r=P.cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(!r.width)return false;if(Math.abs(r.width-P.w)>1){P.w=r.width;P.h=r.height;P.cv.width=Math.round(P.w*d);P.cv.height=Math.round(P.h*d);P.x.setTransform(d,0,0,d,0,0)}return true}
+var PMONO='';
+function drawPC(P,t){
+ if(!fitPC(P))return;var x=P.x,W=P.w,H=P.h,s=W/280,mono=PMONO||(PMONO=getComputedStyle(document.body).getPropertyValue('--mono')||'monospace');
+ x.clearRect(0,0,W,H);x.fillStyle='rgba(9,14,22,.84)';x.fillRect(0,0,W,H);
+ x.save();x.scale(s,s);var w=280,h=H/s;
+ x.font='600 8px '+mono;x.fillStyle='#5d7389';
+ if(P.i===0){ // GovCon Scout: a feed scrolls past and the good buys get stamped
+  x.fillText('SAM.GOV FEED · SCANNING',12,16);
+  var rh=22,off=(t*14)%rh,top=26,n=Math.ceil((h-top)/rh)+1,base=Math.floor(t*14/rh);
+  x.save();x.beginPath();x.rect(0,top,w,h-top);x.clip();
+  for(var k=0;k<n;k++){var y=top+k*rh-off,bi=(base+k)%BIDS.length,B=BIDS[bi],hit=(base+k)%3===1&&y<h*.62;
+   x.fillStyle=hit?'rgba(84,214,140,.14)':'rgba(255,255,255,.03)';rr(x,10,y+2,w-20,rh-4,4);x.fill();
+   x.font='500 9px '+mono;x.fillStyle='#cfdbe7';x.fillText(B[0],18,y+15);x.textAlign='right';x.fillStyle=hit?'#54d68c':'#8ea3b8';x.fillText(B[1],w-18,y+15);x.textAlign='left';
+   if(hit){x.save();x.translate(w-92,y+11);x.rotate(-.08);x.strokeStyle='#54d68c';x.lineWidth=1.2;x.strokeRect(-30,-7,60,14);x.font='700 7px '+mono;x.fillStyle='#54d68c';x.textAlign='center';x.fillText('WORTH QUOTING',0,3);x.restore()}}
+  x.restore();var sy=top+((t*40)%(h-top));x.fillStyle='rgba(76,195,245,.9)';x.fillRect(10,sy,w-20,1.2);x.fillStyle='rgba(76,195,245,.12)';x.fillRect(10,sy-10,w-20,10);
+ }else if(P.i===1){ // Engineering HQ: agent proposes, a person signs off, it's logged
+  var L=7,ph=(t%L);x.fillText('AGENT CHANGE · NEEDS A PERSON',12,16);
+  x.font='500 9px '+mono;x.fillStyle='#cfdbe7';var cmd='agent: raise build timeout in deploy config',nc=Math.min(cmd.length,Math.floor(ph*28));x.fillText(cmd.slice(0,nc)+(ph<1.6&&(t*2|0)%2?'▍':''),12,34);
+  if(ph>1.6){x.fillStyle='rgba(229,83,75,.12)';x.fillRect(12,42,w-24,13);x.fillStyle='#e5534b';x.fillText('- timeout: 300',18,52);x.fillStyle='rgba(84,214,140,.12)';x.fillRect(12,56,w-24,13);x.fillStyle='#54d68c';x.fillText('+ timeout: 600',18,66)}
+  if(ph>2.4){var ok=ph>4.2,pu=ok?1:.55+.45*Math.sin(t*6);x.globalAlpha=pu;rr(x,12,80,150,20,10);x.fillStyle=ok?'rgba(84,214,140,.18)':'rgba(242,169,59,.16)';x.fill();x.strokeStyle=ok?'#54d68c':'#f2a93b';x.stroke();x.globalAlpha=1;
+   x.font='700 8px '+mono;x.fillStyle=ok?'#54d68c':'#f2a93b';x.fillText(ok?'✓ APPROVED BY LEVI':'● WAITING FOR SIGN-OFF',22,93)}
+  if(ph>3.4&&ph<4.3){var cx=120+(ph-3.4)*40,cy=118-(ph-3.4)*24;x.fillStyle='#fff';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+7,cy+8);x.lineTo(cx+3,cy+8);x.lineTo(cx+1,cy+12);x.closePath();x.fill()}
+  if(ph>4.6){x.font='500 8px '+mono;var hs=['9f3a','c27e','04b1'];for(var q=0;q<3;q++){var bx=12+q*58,a=Math.min(1,(ph-4.6-q*.3)*3);if(a<=0)continue;x.globalAlpha=a;x.strokeStyle='#4cc3f5';rr(x,bx,h-30,48,18,3);x.stroke();x.fillStyle='#4cc3f5';x.fillText('# '+hs[q],bx+7,h-18);if(q<2){x.beginPath();x.moveTo(bx+48,h-21);x.lineTo(bx+58,h-21);x.stroke()}x.globalAlpha=1}
+   x.fillStyle='#8ea3b8';x.fillText('audit log',190,h-18)}
+ }else if(P.i===2){ // ForgeX: the price counts up and locks, the criteria tick off
+  var L2=6,ph2=t%L2;x.fillText('WORK ORDER · HVAC CONTROLS RETROFIT',12,16);
+  var amt=Math.round(Math.min(1,ph2/1.6)*2400);x.font='700 26px '+mono;x.fillStyle=ph2>1.7?'#f2a93b':'#e8eef5';x.fillText('$'+amt.toLocaleString(),12,50);
+  if(ph2>1.7){var a2=Math.min(1,(ph2-1.7)*4),sc2=1+(1-a2)*.6;x.save();x.translate(178,40);x.scale(sc2,sc2);x.globalAlpha=a2;x.strokeStyle='#f2a93b';x.lineWidth=1.5;rr(x,-6,-4,12,10,2);x.stroke();x.beginPath();x.arc(0,-4,4,Math.PI,0);x.stroke();x.font='700 8px '+mono;x.fillStyle='#f2a93b';x.fillText('PRICE LOCKED',12,4);x.restore();x.globalAlpha=1}
+  var cr=['Acceptance criteria written','Spending cap set','Tests pass before handoff'];x.font='500 9px '+mono;
+  cr.forEach(function(c2,q){var y2=74+q*19,on=ph2>2.4+q*.7;x.strokeStyle=on?'#54d68c':'#2c4258';x.lineWidth=1.2;rr(x,12,y2-9,11,11,2);x.stroke();if(on){x.strokeStyle='#54d68c';x.beginPath();x.moveTo(14.5,y2-3.5);x.lineTo(17,y2-1);x.lineTo(21,y2-7);x.stroke()}x.fillStyle=on?'#cfdbe7':'#5d7389';x.fillText(c2,30,y2)});
+ }else{ // Binnacle Connect: gauges and a live telemetry line
+  x.fillText('LIVE TELEMETRY · DEMO MODE',12,16);
+  var G3=[['MPH',22+3*Math.sin(t*.9)+1.2*Math.sin(t*3.1),40],['RPM ×100',31+4*Math.sin(t*.7+1)+1.5*Math.sin(t*2.3),60],['DEPTH FT',14+2*Math.sin(t*.4+2),30]];
+  G3.forEach(function(gq,q){var cx=48+q*92,cy=66,R=30,v=Math.max(0,Math.min(1,gq[1]/gq[2])),a0=Math.PI*.8,a1=Math.PI*2.2;
+   x.lineWidth=5;x.strokeStyle='#1c2a3a';x.beginPath();x.arc(cx,cy,R,a0,a1);x.stroke();x.strokeStyle=q===1?'#f2a93b':'#4cc3f5';x.beginPath();x.arc(cx,cy,R,a0,a0+(a1-a0)*v);x.stroke();
+   var an=a0+(a1-a0)*v;x.lineWidth=1.5;x.strokeStyle='#e8eef5';x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+Math.cos(an)*(R-8),cy+Math.sin(an)*(R-8));x.stroke();
+   x.font='700 12px '+mono;x.fillStyle='#e8eef5';x.textAlign='center';x.fillText(gq[1].toFixed(q===2?1:0),cx,cy+20);x.font='600 7px '+mono;x.fillStyle='#8ea3b8';x.fillText(gq[0],cx,cy+31);x.textAlign='left'});
+  x.strokeStyle='#54d68c';x.lineWidth=1.2;x.beginPath();for(var k2=0;k2<=60;k2++){var xx=12+k2*(w-24)/60,tt=t*1.5+k2*.18,yy=h-18-8*Math.sin(tt)-4*Math.sin(tt*2.7);k2?x.lineTo(xx,yy):x.moveTo(xx,yy)}x.stroke();
+ }
+ x.restore();
+}
+var pcOn=false,pcIO=new IntersectionObserver(function(es){es.forEach(function(e){pcOn=e.isIntersecting})},{threshold:.05});pcIO.observe(sh);
+function pcLoop(ts){var t=ts/1000;if(pcOn&&$('#projects').classList.contains('on'))PCV.forEach(function(P){drawPC(P,t)});requestAnimationFrame(pcLoop)}
+if(RM){var pcStill=function(){PCV.forEach(function(P){drawPC(P,P.i===2?5:P.i===1?6:3)})};setTimeout(pcStill,300);addEventListener('resize',pcStill)}else requestAnimationFrame(pcLoop);
+
+/* ---------- job cards open in place ---------- */
+function jobToggle(i,force){var c=$$('.job .jc')[i];if(!c)return;var on=force==null?!c.classList.contains('open'):force;
+ $$('.job .jc.open').forEach(function(o){if(o!==c){o.classList.remove('open');$('.jt',o).setAttribute('aria-expanded','false')}});
+ c.classList.toggle('open',on);$('.jt',c).setAttribute('aria-expanded',on?'true':'false');
+ if(on)setTimeout(function(){var r=c.getBoundingClientRect();if(r.bottom>innerHeight-20||r.top<140)c.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})},460)}
+tl.addEventListener('click',function(e){var b=e.target.closest('[data-jx]');if(b)jobToggle(+b.dataset.jx)});
+/* ---------- modal ---------- */
+var modal=$('#modal'),mbody=$('#mbody'),lastFocus=null;
+function openJob(i){
+ var j=JOBS[i],h='<div class="ban"><img src="'+A+'banner-'+j.id+'.jpg" alt=""></div><div class="mc"><div class="k">'+j.co+'</div><h3>'+j.head+'</h3><div class="meta">'+j.meta+'</div><p class="intro">'+j.intro+'</p><ul>';
+ j.pts.forEach(function(p,k){h+='<li style="animation-delay:'+(0.08*k+0.15)+'s">'+p+'</li>'});
+ h+='</ul>';
+ if(j.gal){h+='<div class="mh">ON THE JOBSITE</div><div class="gal">';j.gal.forEach(function(g,k){h+='<button type="button" class="'+(k===0&&j.gal.length>3?'wide':'')+'" data-g="'+k+'"><img src="'+A+g+'" alt="'+j.co+' jobsite photo" loading="lazy"></button>'});h+='</div>'+(j.cap?'<div class="cap">'+j.cap+'</div>':'')}
+ if(j.emb)h+='<div class="mh">'+j.emb[2]+'</div><iframe src="'+j.emb[0]+'" title="'+j.co+' diagram" loading="lazy" style="width:100%;height:'+j.emb[1]+'px;border:0;border-radius:14px;margin-top:10px;display:block"></iframe>';
+ if(j.link)h+='<p style="margin-top:22px"><a class="btn p" href="'+j.link[0]+'" data-close>'+j.link[1]+'</a></p>';
+ mbody.innerHTML=h+'</div>';
+ $$('[data-g]',mbody).forEach(function(b){b.onclick=function(){openLB(j.gal.map(function(g){return [A+g,j.cap||j.co]}),+b.dataset.g)}});
+ lastFocus=document.activeElement;modal.classList.add('on');modal.scrollTop=0;document.body.style.overflow='hidden';$('.x',modal).focus();
+}
+function closeModal(){modal.classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-job]');if(c){openJob(+c.dataset.job);return}
+ if(e.target===modal||e.target.closest('[data-close]'))closeModal();
+});
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),lbi=$('img',lb),lbc=$('.lc',lb),LS=[],LI=0;
+function showLB(){lbi.src=LS[LI][0];lbc.textContent=LS[LI][1]+'  ·  '+(LI+1)+' / '+LS.length;lbi.style.animation='none';lbi.offsetWidth;lbi.style.animation=''}
+function openLB(list,i){LS=list;LI=i;showLB();lb.classList.add('on');document.body.style.overflow='hidden'}
+function closeLB(){lb.classList.remove('on');if(!modal.classList.contains('on'))document.body.style.overflow=''}
+$('.pv',lb).onclick=function(){LI=(LI+LS.length-1)%LS.length;showLB()};
+$('.nx',lb).onclick=function(){LI=(LI+1)%LS.length;showLB()};
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.closest('[data-lbclose]'))closeLB()});
+document.addEventListener('keydown',function(e){
+ if(lb.classList.contains('on')){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')$('.nx',lb).click();if(e.key==='ArrowLeft')$('.pv',lb).click();return}
+ if(e.key==='Escape'&&modal.classList.contains('on'))closeModal();
+});
+
+/* ---------- typed roles ---------- */
+var ROLES=['Construction tech sales','Sales engineering','BIM / VDC','Project engineering','AI solutions'],ri=0,ci=0,del=false,re=$('#role');
+function type(){
+ var w=ROLES[ri];
+ if(RM){re.textContent=ROLES.join(' · ');return}
+ if(!del){ci++;re.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(type,1700)}}
+ else{ci--;re.textContent=w.slice(0,ci);if(ci===0){del=false;ri=(ri+1)%ROLES.length}}
+ setTimeout(type,del?35:70);
+}
+type();
+
+/* ---------- reveal + counters ---------- */
+function count(el){
+ if(el.dataset.t){el.textContent=el.dataset.t;return}
+ var to=+el.dataset.c,t0=null;
+ function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}
+ RM?el.textContent=to:requestAnimationFrame(f);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');$$('[data-c]',e.target).forEach(count);io.unobserve(e.target)}})},{threshold:.18});
+$$('.rv,.st').forEach(function(el){io.observe(el)});
+
+/* ---------- scroll: progress, nav, rail, toast ---------- */
+var prog=$('#prog'),nav=$('#nav'),rail=$('#railfill'),toast=$('#toast'),toastShown=false;
+try{toastShown=sessionStorage.getItem('ls_toast')==='1'}catch(e){}
+var links=$$('nav ul a'),work=$('#work'),contactS=$('#contact'),hero=$('#hero'),launch=$('#asklaunch'),TABS=$$('[data-tab]'),PN=$$('.deck .pnl'),curTab=0,seen={};
+function onScroll(){
+ var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+ prog.style.width=(h>0?y/h*100:0)+'%';
+ nav.classList.toggle('s',y>30);
+ var r=tl.getBoundingClientRect(),p=(innerHeight*.6-r.top)/r.height;rail.style.height=Math.max(0,Math.min(1,p))*100+'%';
+ var wr=work.getBoundingClientRect(),inDeck=wr.top<innerHeight*.4&&wr.bottom>innerHeight*.4,inC=contactS.getBoundingClientRect().top<innerHeight*.6,on=inC?'contact':(inDeck&&PN[curTab]?PN[curTab].id:null);
+ links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+on)});
+ launch.classList.toggle('on',hero.getBoundingClientRect().bottom<80);
+ if(!toastShown&&(Object.keys(seen).length>=3||wr.bottom<innerHeight*.5)){toastShown=true;setTimeout(function(){toast.classList.add('on')},600);try{sessionStorage.setItem('ls_toast','1')}catch(e){}}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+toast.addEventListener('click',function(e){if(e.target.closest('[data-tclose]'))toast.classList.remove('on')});
+
+/* ---------- plan-sheet tabs ---------- */
+function showTab(id,scroll){
+ var i=-1;PN.forEach(function(p,k){if(p.id===id)i=k});if(i<0)return false;
+ PN.forEach(function(p,k){p.classList.toggle('on',k===i)});
+ TABS.forEach(function(t,k){t.classList.toggle('on',k===i);t.setAttribute('aria-selected',k===i?'true':'false');t.tabIndex=k===i?0:-1});
+ curTab=i;seen[id]=1;
+ var tbt=TABS[i];if(tbt.scrollIntoView)tbt.parentNode.scrollLeft=tbt.offsetLeft-40;
+ if(id==='story'&&typeof sc!=='undefined'&&sc){ssize();slabGo()}
+ if(id==='projects'&&typeof bpGo==='function'){bpGo();if(RM&&typeof pcStill==='function')setTimeout(pcStill,60)}
+ if(scroll){var y=work.getBoundingClientRect().top+scrollY-66;scrollTo({top:y,behavior:RM?'auto':'smooth'})}
+ try{history.replaceState(null,'','#'+id)}catch(e){}
+ onScroll();return true;
+}
+TABS.forEach(function(t,k){
+ t.addEventListener('click',function(){showTab(t.dataset.tab,work.getBoundingClientRect().top<66)});
+ t.addEventListener('keydown',function(e){var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!n)return;e.preventDefault();var V=TABS.filter(function(x){return !x.hidden}),q=V.indexOf(t);if(q<0)return;var j=(q+n+V.length)%V.length;showTab(V[j].dataset.tab,false);V[j].focus()});
+});
+PN.forEach(function(p,k){
+ var VT=TABS.filter(function(x){return !x.hidden}),me=VT.map(function(x){return x.dataset.tab}).indexOf(p.id),nt=me>-1?VT[me+1]:null,nx=nt?$('#'+nt.dataset.tab):null,d=document.createElement('div');d.className='nxt';
+ d.innerHTML=nx?'<button type="button"><i>NEXT</i>'+nt.textContent+' →</button>':'<button type="button"><i>LAST</i>Get in touch →</button>';
+ d.querySelector('button').onclick=function(){if(nx)showTab(nx.id,true);else contactS.scrollIntoView({behavior:RM?'auto':'smooth'})};
+ $('.wrap',p).appendChild(d);
+});
+document.addEventListener('click',function(e){
+ var a=e.target.closest('a[href^="#"]');if(!a)return;
+ if(showTab(a.getAttribute('href').slice(1),true)){e.preventDefault();if(a.hasAttribute('data-close'))closeModal()}
+});
+addEventListener('hashchange',function(){showTab(location.hash.slice(1),true)});
+(function(){var h=location.hash.slice(1);if(!showTab(h,false))showTab('story',false);else setTimeout(function(){showTab(h,true)},60)})();
+
+/* ---------- contact form ---------- */
+var FORM='https://docs.google.com/forms/d/e/1FAIpQLScUH68a5BGsu-CaMbmZUDSbf8vYbH5voXcyecGQ1xPuPD7IUw/viewform';
+function openContact(){
+ mbody.innerHTML='<div class="mc"><div class="k">Get in touch</div><h3>Send me a message</h3><p class="intro">Leave your name, email and a short message, and it comes straight to my inbox.</p><iframe class="gform" src="'+FORM+'?embedded=true" title="Contact form">Loading…</iframe><p class="alt">Form not showing? <a href="'+FORM+'" target="_blank" rel="noopener">Open it in a new tab</a>, or email <a href="mailto:'+EM+'">'+EM+'</a><button type="button" data-copy>Copy</button></p></div>';
+ lastFocus=document.activeElement;modal.classList.add('on');modal.scrollTop=0;document.body.style.overflow='hidden';$('.x',modal).focus();
+}
+function copyEmail(){
+ var done=function(){var c=$('#copied');c.classList.add('on');setTimeout(function(){c.classList.remove('on')},1800)};
+ if(navigator.clipboard)navigator.clipboard.writeText(EM).then(done,function(){location.href='mailto:'+EM});else location.href='mailto:'+EM;
+}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-contact]');if(c){e.preventDefault();toast.classList.remove('on');closeDrawer();openContact();return}
+ if(e.target.closest('[data-copy]'))copyEmail();
+});
+
+/* ---------- ask drawer ---------- */
+var drawer=$('#drawer'),dshade=$('#dshade'),dqa=$('#dqa'),dReady=false,dQueue=null;
+function ask(i){
+ if(!dqa.src){dqa.onload=function(){dReady=true;if(dQueue!=null){dqa.contentWindow.postMessage({ask:dQueue},'*');dQueue=null}};dqa.src=dqa.dataset.src}
+ if(i>=0){if(dReady)dqa.contentWindow.postMessage({ask:i},'*');else dQueue=i}
+ drawer.classList.add('on');dshade.classList.add('on');$('.x',drawer).focus();
+}
+function closeDrawer(){drawer.classList.remove('on');dshade.classList.remove('on')}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-ask]');if(b){ask(+b.dataset.ask);return}
+ if(e.target.closest('[data-dclose]'))closeDrawer();
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&drawer.classList.contains('on'))closeDrawer()});
+
+/* ---------- role match ---------- */
+var ROLEFIT={
+ se:{t:'Sales engineer',jobs:['avidia','software','idaho-stage'],tabs:['projects','term'],fit:[
+  ['DISCOVERY AND DEMOS','At Avidia I ran my own discovery, demos and proofs of concept, with no sales engineer behind me.'],
+  ['TECHNICAL DEPTH','I build working AI tools now, in Python and Flutter, with tests first.'],
+  ['SPEAKS THE JOBSITE','17 years building, from robotic total stations to BIM in Revit and RFIs in Procore.']]},
+ sales:{t:'Construction tech sales',jobs:['avidia','hd-supply','stoddard'],tabs:['story'],fit:[
+  ['CONSTRUCTION BUYERS','8 of my 10+ key accounts at Avidia were construction companies.'],
+  ['NUMBERS','At HD Supply: 14 new hotel and management-company contracts and $1.5M in sales in year one, $1.6M in year two.'],
+  ['BUILT IT FROM ZERO','I built Avidia\'s sales function: pipeline, CRM, demos and proofs of concept, with cycles of 3 to 18 months.']]},
+ bim:{t:'BIM / VDC',jobs:['idaho-stage','stoddard'],tabs:['field','story'],fit:[
+  ['BIM COORDINATOR','Project Engineer and BIM Coordinator at Idaho Stage, coordinating models in Revit.'],
+  ['SURVEY TO MODEL','I meshed robotic total station points into 3D surface models for the screed, formwork layout and elevation markers.'],
+  ['MODEL TO FIELD','A laser screed guided in 3D by a Trimble 5600 robotic total station, held to FF/FL tolerances.']]},
+ pe:{t:'Project engineer',jobs:['idaho-stage','stoddard'],tabs:['story'],fit:[
+  ['PROJECT ENGINEERING','Project Engineer at Idaho Stage on military and commercial renovations, managing RFIs and submittals in Procore.'],
+  ['DELIVERED','10+ renovations under $50M+ in performance-based contracts, all under budget, including Naval Base Kitsap.'],
+  ['FIELD FIRST','Superintendent before engineer, so I know what the crew needs from the paperwork.']]},
+ ai:{t:'AI solutions',jobs:['software','avidia'],tabs:['projects'],fit:[
+  ['FOUR WORKING PROJECTS','GovCon Scout, Engineering HQ, ForgeX + KELQOR and Binnacle Connect, each with code on GitHub.'],
+  ['PEOPLE IN THE LOOP','Engineering HQ has AI agents suggest changes, a person sign off, and every step land in an audit log.'],
+  ['AUTOMATION THAT PAID','HubSpot and Meta lead automation at Avidia raised inbound leads 66% and lead-to-opportunity conversion 40%.']]}
+};
+var rmb=$('#rmb'),rmfit=$('#rmfit'),rmgo=$('#rmgo'),rmCur=null;
+function roleMatch(k){
+ var r=ROLEFIT[k];rmCur=r?k:null;
+ $$('[data-role]').forEach(function(b){b.classList.toggle('on',b.dataset.role===rmCur)});
+ $$('.job').forEach(function(d,i){var id=JOBS[i].id;d.classList.toggle('hit',!!r&&r.jobs.indexOf(id)>-1);d.classList.toggle('dim',!!r&&r.jobs.indexOf(id)<0)});
+ TABS.forEach(function(t){t.classList.toggle('hit',!!r&&r.tabs.indexOf(t.dataset.tab)>-1)});
+ if(!r){rmb.classList.remove('on');return}
+ rmfit.innerHTML=r.fit.map(function(f,i){return '<div style="transition-delay:'+(i*.08)+'s"><b>'+f[0]+'</b>'+f[1]+'</div>'}).join('');
+ var h='<span>Open the matching story:</span>';r.jobs.forEach(function(id){var i=-1;JOBS.forEach(function(j,k){if(j.id===id)i=k});h+='<button type="button" data-job="'+i+'">'+JOBS[i].co+'</button>'});
+ h+='<button type="button" data-rmtab="'+r.tabs[0]+'">Show the matching sections ↓</button><button type="button" data-rmclear style="color:var(--mu)">Clear</button>';
+ rmgo.innerHTML=h;rmb.classList.remove('on');rmb.offsetWidth;rmb.classList.add('on');
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('[data-role]');if(b){roleMatch(b.dataset.role===rmCur?null:b.dataset.role);return}
+ var t=e.target.closest('[data-rmtab]');if(t){showTab(t.dataset.rmtab,true);return}
+ if(e.target.closest('[data-rmclear]'))roleMatch(null);
+});
+
+/* ---------- night pour ---------- */
+var NIGHT=false,ntog=$('#ntog');
+function setNight(on){NIGHT=on;document.body.classList.toggle('night',on);ntog.setAttribute('aria-pressed',on?'true':'false');try{localStorage.setItem('ls_night',on?'1':'0')}catch(e){}if(typeof paintEyes==='function')paintEyes()}
+ntog.onclick=function(){setNight(!NIGHT)};
+try{if(localStorage.getItem('ls_night')==='1')setNight(true)}catch(e){}
+
+/* ---------- pour mode ---------- */
+(function(){
+ var box=$('#pour'),pc=$('#pourc'),px=pc.getContext('2d'),msg=$('#pourmsg'),busy=false,buf='';
+ function rough(x,t){return Math.sin(x*.012+t*2)*14+Math.sin(x*.031+t*3.1)*8+Math.sin(x*.077+1.3+t*4)*4}
+ function run(){
+  if(busy)return;busy=true;closeDrawer&&closeDrawer();
+  var d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;pc.width=W*d;pc.height=H*d;px.setTransform(d,0,0,d,0,0);
+  box.classList.add('on');var t0=null,LV=H*.42,FILL=RM?0:1700,SCR=RM?0:1500,HOLD=1500,DRAIN=900;
+  function tex(){var g=px.createLinearGradient(0,LV,0,H);g.addColorStop(0,'#9aa4ae');g.addColorStop(1,'#646e78');return g}
+  function step(ts){
+   if(!t0)t0=ts;var e=ts-t0,w=W,h=H;px.clearRect(0,0,w,h);
+   var fp=FILL?Math.min(1,e/FILL):1,ease=1-Math.pow(1-fp,3),top=h-(h-LV)*ease;
+   var sp=e<FILL?0:(SCR?Math.min(1,(e-FILL)/SCR):1),X=-60+(w+120)*sp;
+   var dr=e>FILL+SCR+HOLD?Math.min(1,(e-FILL-SCR-HOLD)/DRAIN):0;
+   px.globalAlpha=1-dr;
+   // concrete body
+   px.beginPath();px.moveTo(0,h);
+   for(var x=0;x<=w;x+=6){var y=x<X?top:top-Math.abs(rough(x,e/1000))*(e<FILL?1:.85)-4;px.lineTo(x,y)}
+   px.lineTo(w,h);px.closePath();px.fillStyle=tex();px.fill();
+   // aggregate speckle
+   px.fillStyle='rgba(40,46,54,.35)';for(var i=0;i<260;i++){var sx=(i*137.5)%w,sy=top+12+((i*89.3)%(h-top));px.fillRect(sx,sy,2,2)}
+   // chute stream while filling
+   if(e<FILL){var cx=w*.78;px.fillStyle='#8a949e';px.fillRect(cx-14,0,28,top);px.fillStyle='#e0a33a';px.fillRect(cx-60,-6,120,30);px.fillStyle='#141414';px.font='600 12px '+getComputedStyle(document.body).getPropertyValue('--mono');px.fillText('PUMP',cx-18,14)}
+   // flat line + screed
+   if(sp>0){
+    px.strokeStyle='rgba(84,214,140,.95)';px.lineWidth=3;px.beginPath();px.moveTo(0,top);px.lineTo(Math.max(0,X-8),top);px.stroke();
+    px.fillStyle='#f2a93b';px.fillRect(X-110,top-58,80,34);px.fillStyle='#cfdbe7';px.fillRect(X-4,top-120,4,112);px.fillStyle='#4cc3f5';px.beginPath();px.arc(X-2,top-122,7,0,7);px.fill();
+    px.strokeStyle='#f2a93b';px.lineWidth=6;px.beginPath();px.moveTo(X-34,top-34);px.lineTo(X-2,top-8);px.stroke();px.fillStyle='#e8eef5';px.fillRect(X-26,top-12,50,12);
+    px.setLineDash([6,7]);px.strokeStyle='rgba(229,83,75,.9)';px.lineWidth=1.5;px.beginPath();px.moveTo(w-40,40);px.lineTo(X-2,top-122);px.stroke();px.setLineDash([]);
+    px.fillStyle='#e8eef5';px.fillRect(w-52,28,24,22);
+   }
+   if(sp>=1&&!msg.classList.contains('on')&&dr===0){msg.innerHTML='Struck off flat.<small>LEVEL WITHIN THE LASER · ILLUSTRATION</small>';msg.classList.add('on')}
+   if(dr>.2)msg.classList.remove('on');
+   px.globalAlpha=1;
+   if(dr<1)requestAnimationFrame(step);else{box.classList.remove('on');px.clearRect(0,0,w,h);busy=false}
+  }
+  requestAnimationFrame(step);
+ }
+ window._pour=run;
+ $('#pourhint').onclick=run;
+ document.addEventListener('keydown',function(e){
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+  if(!e.key||e.key.length!==1)return;buf=(buf+e.key.toLowerCase()).slice(-4);if(buf==='pour'){buf='';run()}else if(buf==='term'){buf='';showTab('term',true)}
+ });
+})();
+
+/* ---------- copy email ---------- */
+$('#copy').onclick=copyEmail;
+
+/* ---------- pointer effects (desktop only) ---------- */
+var fine=matchMedia('(pointer:fine)').matches;
+if(fine&&!RM){
+ var glow=$('#glow');
+ addEventListener('pointermove',function(e){glow.style.opacity=1;glow.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'},{passive:true});
+ document.addEventListener('pointerover',function(e){
+  var t=e.target.closest('.tilt');if(!t||t._b)return;t._b=1;
+  t.addEventListener('pointermove',function(ev){var r=t.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;t.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)'});
+  t.addEventListener('pointerleave',function(){t.style.transform=''});
+ });
+ $$('.mag').forEach(function(b){
+  b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.transform='translate('+((ev.clientX-r.left-r.width/2)*.18)+'px,'+((ev.clientY-r.top-r.height/2)*.25)+'px)'});
+  b.addEventListener('pointerleave',function(){b.style.transform=''});
+ });
+}
+
+/* ---------- scroll story: screed band ---------- */
+var sc=$('#slabc'),sx=sc.getContext('2d'),SW=0,SH=0,SP=0,SPt=0,syr=$('#slabyr'),spc=$('#slabp');
+function ssize(){var r=sc.getBoundingClientRect();SW=r.width;SH=r.height;sc.width=SW*DPR2;sc.height=SH*DPR2;sx.setTransform(DPR2,0,0,DPR2,0,0)}
+var DPR2=Math.min(2,devicePixelRatio||1);ssize();addEventListener('resize',ssize);
+function rough(x){return Math.sin(x*.045)*4.5+Math.sin(x*.13+1.7)*2.6+Math.sin(x*.31+.4)*1.4}
+function slab(){
+ SP+=(SPt-SP)*(RM?1:.12);
+ var w=SW,h=SH,base=h*.66,L=16,R=w-16,X=L+(R-L-40)*SP+20;
+ sx.clearRect(0,0,w,h);
+ // subgrade
+ sx.fillStyle='#2a2117';sx.fillRect(0,base+14,w,h-base-14);
+ sx.strokeStyle='rgba(0,0,0,.35)';sx.lineWidth=1;for(var i=-20;i<w;i+=10){sx.beginPath();sx.moveTo(i,h);sx.lineTo(i+12,base+14);sx.stroke()}
+ // forms
+ sx.fillStyle='#5d7389';sx.fillRect(L-6,base-10,5,26);sx.fillRect(R+1,base-10,5,26);
+ // concrete body
+ sx.beginPath();sx.moveTo(L,base+14);sx.lineTo(L,base);
+ for(var x=L;x<=R;x+=3){var y=x<X?base:base-Math.abs(rough(x))-2;sx.lineTo(x,y)}
+ sx.lineTo(R,base+14);sx.closePath();
+ var g=sx.createLinearGradient(0,base-10,0,base+14);g.addColorStop(0,'#8a96a3');g.addColorStop(1,'#5f6b77');sx.fillStyle=g;sx.fill();
+ // flat surface glow behind head
+ sx.strokeStyle='rgba(84,214,140,.9)';sx.lineWidth=2;sx.beginPath();sx.moveTo(L,base);sx.lineTo(Math.max(L,X-6),base);sx.stroke();
+ // design elevation
+ sx.setLineDash([5,6]);sx.strokeStyle='rgba(84,214,140,.45)';sx.lineWidth=1;sx.beginPath();sx.moveTo(L,base-.5);sx.lineTo(R,base-.5);sx.stroke();sx.setLineDash([]);
+ // total station at right end, laser to prism on the screed mast
+ var tx=w-34,ty=24;
+ sx.strokeStyle='#8ea3b8';sx.lineWidth=1.4;sx.beginPath();sx.moveTo(tx,ty+8);sx.lineTo(tx-7,ty+30);sx.moveTo(tx,ty+8);sx.lineTo(tx+7,ty+30);sx.moveTo(tx,ty+8);sx.lineTo(tx,ty+30);sx.stroke();
+ sx.fillStyle='#e8eef5';sx.fillRect(tx-6,ty-4,12,12);sx.fillStyle='#4cc3f5';sx.fillRect(tx-3,ty-1,6,4);
+ var mx2=X,my2=base-46;
+ sx.setLineDash([3,4]);sx.strokeStyle='rgba(229,83,75,.85)';sx.beginPath();sx.moveTo(tx-6,ty+2);sx.lineTo(mx2,my2);sx.stroke();sx.setLineDash([]);
+ // screed: mast, prism, boom body, head
+ sx.strokeStyle='#cfdbe7';sx.lineWidth=2;sx.beginPath();sx.moveTo(X,base-4);sx.lineTo(X,my2);sx.stroke();
+ sx.fillStyle='#4cc3f5';sx.beginPath();sx.arc(X,my2,4,0,7);sx.fill();
+ sx.fillStyle='#f2a93b';sx.fillRect(X-44,base-30,30,15);sx.strokeStyle='#f2a93b';sx.lineWidth=3;sx.beginPath();sx.moveTo(X-16,base-20);sx.lineTo(X-2,base-8);sx.stroke();
+ sx.fillStyle='#e8eef5';sx.fillRect(X-9,base-9,18,8);
+ // readouts
+ var yr=Math.round(1999+SP*(2026-1999));syr.textContent=yr<2026?yr:'NOW';spc.textContent=Math.round(SP*100)+'%';
+ if(!RM&&Math.abs(SPt-SP)>.001)requestAnimationFrame(slab);else slabBusy=false;
+}
+var slabBusy=false;
+function slabGo(){var r=tl.getBoundingClientRect(),p=(innerHeight*.55-r.top)/(r.height*.95);SPt=Math.max(0,Math.min(1,p));if(!slabBusy){slabBusy=true;requestAnimationFrame(slab)}}
+addEventListener('scroll',slabGo,{passive:true});addEventListener('resize',slabGo);slabGo();
+
+/* ---------- terminal ---------- */
+var tout=$('#tout'),tcmd=$('#tcmd'),hist=[],hi=0,tq=Promise.resolve();
+var GH='https://github.com/levi-stoddard',LI='https://www.linkedin.com/in/levi-stoddard/',EM='levistoddard@yahoo.com';
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function line(html,cls){var d=document.createElement('div');d.className=cls||'o';d.innerHTML=html;tout.appendChild(d);tout.scrollTop=tout.scrollHeight;return d}
+function say(lines){lines.forEach(function(l){tq=tq.then(function(){return new Promise(function(res){var a=Array.isArray(l);line(a?l[1]:l,a?l[0]:'o');setTimeout(res,RM?0:45)})})});return tq}
+var CMD={
+ help:function(){return [['h','Commands I know:'],'  <span class="y">whoami</span>      who I am, in one line','  <span class="y">experience</span>  where I\'ve worked','  <span class="y">projects</span>    what I\'m building now','  <span class="y">field</span>       the jobsite tech I\'ve run','  <span class="y">skills</span>      what I bring','  <span class="y">resume</span>      the short version','  <span class="y">contact</span>     how to reach me','  <span class="y">github</span>      my code','  <span class="y">pour</span>        pour a slab','  <span class="y">clear</span>       clear the screen']},
+ whoami:function(){return ['Levi Stoddard. 17 years building, 7 years selling software to contractors, and now I build AI tools for the jobsite.','Open to construction tech sales, sales engineering, BIM/VDC and AI solutions roles, remote or in Florida.']},
+ experience:function(){return JOBS.map(function(j){return '<span class="y">'+j.yr.replace('–','to')+'</span>  '+j.co+', '+j.role}).concat(['','Type <span class="y">open stoddard</span>, <span class="y">open idaho</span>, <span class="y">open hd</span>, <span class="y">open avidia</span> or <span class="y">open software</span> for the full story.'])},
+ projects:function(){return [['h','Four working AI projects:'],'  <span class="y">GovCon Scout</span>      finds federal bids worth chasing','  <span class="y">Engineering HQ</span>    AI agents suggest changes, a person signs off','  <span class="y">ForgeX + KELQOR</span>   fixed-price automation work orders','  <span class="y">Binnacle Connect</span>  live marine telemetry in a Flutter app','','I set the design, the rules and the tests, and AI coding tools do the implementation.','Code: <a href="'+GH+'" target="_blank" rel="noopener">'+GH.replace('https://','')+'</a>']},
+ field:function(){return ['Superflat floors held to FF/FL tolerances.','A laser screed guided in 3D by a Trimble 5600 DR200+ robotic total station with Autolock.','Site layout with Topcon GPT-8200A and GPT-9000A robotic total stations.','BIM coordination in Revit, RFIs and submittals in Procore.']},
+ skills:function(){return ['Construction: concrete, site layout, superintendent work, project engineering, BIM/VDC','Selling: built a sales function from zero, consultative cycles of 3 to 18 months, demos and proofs of concept','Building: AI agent tools, Python, Flutter, tests first']},
+ resume:function(){return [['h','The short version:'],'2025 to now   Independent software projects, builder','2018 to 2025  Avidia VDI, Business Development Specialist','2016 to 2018  HD Supply Interior Solutions, Sales Specialist','2008 to 2016  Idaho Stage Construction, Superintendent, then Project Engineer / BIM Coordinator','1999 to 2008  Stoddard Construction, Project Superintendent','2003         BBA, Boise State University','','Download the one-page resume: <a href="assets/levi-stoddard-resume.pdf" download="Levi-Stoddard-Resume.pdf" data-resume>Levi-Stoddard-Resume.pdf</a>']},
+ contact:function(){return ['Email     <a href="mailto:'+EM+'">'+EM+'</a>','LinkedIn  <a href="'+LI+'" target="_blank" rel="noopener">linkedin.com/in/levi-stoddard</a>','GitHub    <a href="'+GH+'" target="_blank" rel="noopener">github.com/levi-stoddard</a>']},
+ github:function(){return ['<a href="'+GH+'" target="_blank" rel="noopener">github.com/levi-stoddard</a>','Each card in the AI projects tab links to its code.']},
+ ls:function(){return ['experience/  projects/  field/  resume.txt  contact.txt']},
+ pour:function(){setTimeout(function(){window._pour&&window._pour()},300);return ['Calling the pump truck…']},
+ hire:function(){return [['h','Good call.'],'Email <a href="mailto:'+EM+'">'+EM+'</a> or message me on <a href="'+LI+'" target="_blank" rel="noopener">LinkedIn</a>.']}
+};
+var OPEN={stoddard:4,idaho:3,hd:2,avidia:1,software:0};
+function run(raw){
+ var c=raw.trim();line('<b>levi@jobsite:~$</b> '+esc(c),'c');if(!c)return;
+ hist.push(c);hi=hist.length;
+ var w=c.toLowerCase().replace(/^sudo\s+/,'').split(/\s+/);
+ if(w[0]==='clear'||w[0]==='cls'){tq=tq.then(function(){tout.innerHTML=''});return}
+ if(w[0]==='open'&&OPEN[w[1]]!=null){say(['Opening '+JOBS[OPEN[w[1]]].co+'…']).then(function(){openJob(OPEN[w[1]])});return}
+ if(w[0]==='hire'||(w[0]==='cat'&&w[1]==='resume.txt'))w[0]=w[0]==='hire'?'hire':'resume';
+ if(w[0]==='cat'&&w[1]==='contact.txt')w[0]='contact';
+ if(w[0]==='about'||w[0]==='levi')w[0]='whoami';
+ if(CMD[w[0]])say(CMD[w[0]]());else say([['e','Command not found: '+esc(w[0])+'. Type <span class="y">help</span> to see what I know.']]);
+}
+$('#tform').addEventListener('submit',function(e){e.preventDefault();var v=tcmd.value;tcmd.value='';run(v)});
+tcmd.addEventListener('keydown',function(e){if(e.key==='ArrowUp'&&hi>0){hi--;tcmd.value=hist[hi];e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);tcmd.value=hist[hi]||'';e.preventDefault()}});
+$('.term').addEventListener('click',function(){if(!getSelection().toString())tcmd.focus({preventScroll:true})});
+['help','whoami','projects','experience','field','resume','contact','open stoddard','pour'].forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){run(k)};$('#tchips').appendChild(b)});
+line('<span class="h">Levi Stoddard · jobsite terminal</span>','o');line('Type <span class="y">help</span> and press Enter.','o');
+
+/* ---------- hero survey mesh ---------- */
+var ret=$('.reticle'),fimg=$('#fimg'),fhl=$('#fhl'),rings=$('#rings'),hlg=$('#hlg'),FX=null,FY=null,FC=[0,0];
+addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||e.pointerType==='pen'){FX=e.clientX;FY=e.clientY}},{passive:true});
+document.addEventListener('pointerleave',function(){FX=FY=null});
+document.documentElement.addEventListener('mouseleave',function(){FX=FY=null});
+function face(T){
+ var r=ret.getBoundingClientRect();if(r.bottom<0)return;
+ var tx,ty,trk=FX!=null;
+ if(trk){var dx=FX-(r.left+r.width/2),dy=FY-(r.top+r.height/2),d=Math.sqrt(dx*dx+dy*dy)||1,k=Math.min(1,d/Math.max(260,innerWidth*.42));tx=dx/d*k;ty=dy/d*k}
+ else{tx=Math.sin(T*.55)*.35;ty=Math.sin(T*.37)*.18}
+ FC[0]+=(tx-FC[0])*.1;FC[1]+=(ty-FC[1])*.1;
+ rings.setAttribute('transform','translate('+(-FC[0]*6).toFixed(2)+' '+(-FC[1]*6).toFixed(2)+')');
+ ret.classList.toggle('trk',trk);
+ eyes(T,trk);
+}
+/* ---------- portrait: only the eyes move, toward the cursor ---------- */
+// Eye openings measured on the 800px headshot: corners, upper/lower lid height, iris centre and radius.
+var EYES=[{L:[309,274],R:[356,270.5],hu:15.25,hl:7.75,ic:[335.4,269,12]},{L:[437.75,266.9],R:[492.75,261.9],hu:13.4,hl:9.6,ic:[469,262.1,11.25]}];
+var fcv=$('#facecv'),fcx=fcv.getContext('2d'),FIMG=new Image(),fReady=false,FS=0,OC=document.createElement('canvas'),OX,EB=[];
+var G=[0,0],GT=[0,0],GL=[9,9],NX=0,MAXX=6,MAXY=1.6;
+function ssm(e0,e1,x){var t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t)}
+FIMG.onload=function(){
+ OC.width=OC.height=800;OX=OC.getContext('2d');OX.drawImage(FIMG,0,0);
+ try{
+  EYES.forEach(function(E){
+   var x0=Math.floor(E.L[0])-2,x1=Math.ceil(E.R[0])+3,y0=Math.floor(Math.min(E.L[1],E.R[1])-E.hu)-3,y1=Math.ceil(Math.max(E.L[1],E.R[1])+E.hl)+4,w=x1-x0,h=y1-y0;
+   var src=OX.getImageData(x0,y0,w,h),W=new Float32Array(w*h),xc=(E.L[0]+E.R[0])/2,a=(E.R[0]-E.L[0])/2,icx=E.ic[0],R=E.ic[2];
+   for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+    var X=x0+x+.5,Y=y0+y+.5,t=(X-xc)/a;if(Math.abs(t)>=1)continue;
+    var base=E.L[1]+(E.R[1]-E.L[1])*(X-E.L[0])/(E.R[0]-E.L[0]),q=1-t*t,top=base-E.hu*q,bot=base+E.hl*q;
+    var fv=ssm(top-.3,top+1.6,Y)*ssm(bot+.3,bot-1.6,Y);
+    // the iris moves as one piece; the white of the eye stretches toward each corner
+    var dl=X<icx?(icx-R-X)/Math.max(icx-R-E.L[0],1):(X-icx-R)/Math.max(E.R[0]-icx-R,1);
+    W[y*w+x]=fv*ssm(1,0,Math.min(1,Math.max(0,dl)));
+   }
+   EB.push({x0:x0,y0:y0,w:w,h:h,src:src.data,W:W,out:OX.createImageData(w,h)});
+  });
+  fReady=true;ret.classList.add('warp');fsize();
+ }catch(err){/* if the photo can't be read, keep the still portrait */}
+};
+FIMG.src='assets/headshot.jpg';
+function fsize(){var r=fcv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);FS=r.width;fcv.width=Math.round(r.width*d);fcv.height=Math.round(r.height*d);fcx.setTransform(d,0,0,d,0,0);GL=[9,9];paintEyes()}
+addEventListener('resize',function(){if(fReady)fsize()});
+function eyes(T,trk){
+ if(!fReady)return;
+ if(trk){GT[0]=FC[0];GT[1]=FC[1];NX=T+1.5}
+ else if(T>NX){ // idle: glance around now and then, like a person does
+  var r=Math.random();GT=r<.45?[0,0]:[(Math.random()*2-1)*.8,(Math.random()*2-1)*.5];NX=T+1.2+Math.random()*2.6}
+ // quick, eased moves like real eye movements, then holding still
+ G[0]+=(GT[0]-G[0])*.32;G[1]+=(GT[1]-G[1])*.32;
+ if(Math.abs(G[0]-GL[0])+Math.abs(G[1]-GL[1])<.004)return;
+ GL=[G[0],G[1]];paintEyes();
+}
+function paintEyes(){
+ if(!fReady||!FS)return;
+ var vx=Math.max(-1,Math.min(1,G[0]))*MAXX,vy=Math.max(-1,Math.min(1,G[1]))*MAXY;
+ EB.forEach(function(B){
+  var s=B.src,o=B.out.data,w=B.w,h=B.h;
+  for(var y=0;y<h;y++)for(var x=0;x<w;x++){
+   var i=y*w+x,k=B.W[i],j=i*4;
+   if(!k){o[j]=s[j];o[j+1]=s[j+1];o[j+2]=s[j+2];o[j+3]=255;continue}
+   var sx=Math.min(w-1.001,Math.max(0,x-vx*k)),sy=Math.min(h-1.001,Math.max(0,y-vy*k)),fx=sx|0,fy=sy|0,ax=sx-fx,ay=sy-fy;
+   var a=(fy*w+fx)*4,b=a+4,c=a+w*4,d=c+4;
+   for(var ch=0;ch<3;ch++)o[j+ch]=s[a+ch]*(1-ax)*(1-ay)+s[b+ch]*ax*(1-ay)+s[c+ch]*(1-ax)*ay+s[d+ch]*ax*ay;
+   o[j+3]=255;
+  }
+  OX.putImageData(B.out,B.x0,B.y0);
+ });
+ fcx.clearRect(0,0,FS,FS);fcx.drawImage(OC,0,0,FS,FS);
+ if(NIGHT){fcx.fillStyle='rgba(255,170,80,.12)';fcx.fillRect(0,0,FS,FS)}
+}
+var cv=$('#mesh'),ctx=cv.getContext('2d'),W,H,DPR=Math.min(2,devicePixelRatio||1),mx=-1e4,my=-1e4,T=0,hz=$('#hz'),el=$('#el'),shot=$('#shot');
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+size();addEventListener('resize',size);
+$('#hero').addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+$('#hero').addEventListener('pointerleave',function(){mx=my=-1e4});
+function z(x,y,t){return Math.sin(x*.9+t*.25)*.55+Math.cos(y*1.1-t*.18)*.45+Math.sin((x+y)*.6+t*.12)*.35}
+var COLS=34,ROWS=20;
+function proj(gx,gy,zz){ // simple perspective onto a tilted plane
+ var px=(gx/(COLS-1)-.5)*2.6,py=(gy/(ROWS-1))*1.0, d=1.1+py*1.9;
+ return [W*.5+px*W*.62/d*1.6, H*.34+(py*H*.95)/d*1.35-zz*38/d];
+}
+function towers(P){
+ // portable light towers standing on the mesh, throwing warm light across the pour
+ [[6,6],[17,11],[28,7]].forEach(function(q,n){
+  var p=P[q[1]][q[0]],x=p[0],y=p[1],hh=120/(1+q[1]*.08),fl=.85+.15*Math.sin(T*3+n*2);
+  var g=ctx.createRadialGradient(x,y,0,x,y,260);g.addColorStop(0,'rgba(255,190,100,'+(.22*fl)+')');g.addColorStop(1,'rgba(255,190,100,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,260,120,0,0,7);ctx.fill();
+  ctx.strokeStyle='rgba(200,210,220,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y-hh);ctx.moveTo(x-14,y);ctx.lineTo(x,y-hh*.25);ctx.lineTo(x+14,y);ctx.stroke();
+  for(var m=-1;m<=1;m+=2){var lx=x+m*9,ly=y-hh-4;var lg=ctx.createRadialGradient(lx,ly,0,lx,ly,60);lg.addColorStop(0,'rgba(255,240,200,'+(.95*fl)+')');lg.addColorStop(.15,'rgba(255,200,120,.5)');lg.addColorStop(1,'rgba(255,190,100,0)');ctx.fillStyle=lg;ctx.beginPath();ctx.arc(lx,ly,60,0,7);ctx.fill();ctx.fillStyle='#fff6e0';ctx.fillRect(lx-6,ly-4,12,8)}
+  ctx.lineWidth=1;
+ });
+}
+function frame(t){
+ T=t/1000;ctx.clearRect(0,0,W,H);
+ var P=[];for(var j=0;j<ROWS;j++){P[j]=[];for(var i=0;i<COLS;i++){var zz=z(i*.32,j*.4,T);P[j][i]=proj(i,j,zz).concat(zz)}}
+ ctx.lineWidth=1;
+ for(var j=0;j<ROWS;j++){ctx.beginPath();ctx.strokeStyle='rgba('+(NIGHT?'255,186,100':'76,195,245')+','+(0.05+j/ROWS*.16)+')';for(var i=0;i<COLS;i++){var p=P[j][i];i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke()}
+ for(var i=0;i<COLS;i++){ctx.beginPath();ctx.strokeStyle='rgba('+(NIGHT?'255,186,100':'76,195,245')+',.08)';for(var j=0;j<ROWS;j++){var p=P[j][i];j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke()}
+ if(NIGHT)towers(P);
+ // shot points near pointer
+ var best=null,bd=1e9;
+ for(var j=2;j<ROWS;j+=3)for(var i=1;i<COLS;i+=3){var p=P[j][i],dx=p[0]-mx,dy=p[1]-my,d=dx*dx+dy*dy;
+  var near=d<170*170;ctx.fillStyle=near?'rgba(242,169,59,.95)':'rgba(242,169,59,.35)';ctx.beginPath();ctx.arc(p[0],p[1],near?3:1.6,0,7);ctx.fill();
+  if(d<bd){bd=d;best=p}}
+ if(best&&bd<170*170){
+  ctx.strokeStyle='rgba(242,169,59,.8)';ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(mx,my);ctx.lineTo(best[0],best[1]);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.arc(best[0],best[1],9,0,7);ctx.stroke();
+  ctx.font='500 11px '+getComputedStyle(document.body).getPropertyValue('--mono');ctx.fillStyle='#e8eef5';ctx.fillText('EL '+(100+best[2]*3).toFixed(2),best[0]+13,best[1]-10);
+  el.textContent=(100+best[2]*3).toFixed(2);
+  var ang=(Math.atan2(my-H*.5,mx-W*.5)*180/Math.PI+360)%360,dg=Math.floor(ang),mn=Math.floor((ang-dg)*60),sc=Math.floor(((ang-dg)*60-mn)*60);
+  hz.textContent=('00'+dg).slice(-3)+'°'+('0'+mn).slice(-2)+"'"+('0'+sc).slice(-2)+'"';
+  shot.setAttribute('cx',100+Math.cos(ang*Math.PI/180)*67);shot.setAttribute('cy',100+Math.sin(ang*Math.PI/180)*67);
+ }
+ // crosshair
+ if(mx>-1e3){ctx.strokeStyle='rgba(76,195,245,.5)';ctx.beginPath();ctx.moveTo(mx-14,my);ctx.lineTo(mx+14,my);ctx.moveTo(mx,my-14);ctx.lineTo(mx,my+14);ctx.stroke()}
+ if(!RM){face(T);requestAnimationFrame(frame)}
+}
+requestAnimationFrame(frame);
+
+})();
+
+/* ---------- resume download (works in the Claude preview and on a normal host) ---------- */
+(function(){
+ var dl=null,blob=null,RU='assets/levi-stoddard-resume.pdf';
+ if(window.claude&&typeof window.claude.use==='function'){
+  window.claude.use('downloads').then(function(d){dl=d;if(d)fetch(RU).then(function(r){return r.ok?r.blob():null}).then(function(b){blob=b}).catch(function(){})}).catch(function(){});
+ }
+ document.addEventListener('click',function(e){
+  var a=e.target.closest('a[data-resume]');if(!a||!dl)return;
+  e.preventDefault();
+  var go=function(b){return dl.save({filename:'Levi-Stoddard-Resume.pdf',data:b})};
+  (blob?go(blob):fetch(RU).then(function(r){return r.blob()}).then(go)).catch(function(err){
+   if(err&&err.code==='declined')return;
+   try{window.open(RU,'_blank','noopener')}catch(x){}
+  });
+ });
+})();
+</script>
+</body>
+</html>

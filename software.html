@@ -1,0 +1,61 @@
+<style>html,body{margin:0;padding:0;background:#0b111a}</style>
+<div id="sw">
+<style>
+#sw{--bd:#22364a;--tx:#e8eef4;--mu:#8aa0b5;--cy:#4cc3f5;--or:#f2a93b;--gr:#54d68c;--yl:#f2cd50;
+font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:#0b111a;border-radius:14px;padding:22px;box-sizing:border-box;
+background-image:linear-gradient(rgba(76,195,245,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(76,195,245,.05) 1px,transparent 1px);background-size:40px 40px}
+#sw .k{font:600 12px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--or);letter-spacing:.14em}
+#sw h3{margin:8px 0 14px;font-size:22px}
+#sw .win{border:1px solid var(--bd);border-radius:12px;background:#0a0f16;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#sw .tb{height:30px;background:#132030;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:7px;padding:0 12px;font-size:12px;color:var(--mu)}
+#sw .tb i{width:11px;height:11px;border-radius:50%;display:inline-block}
+#sw .tb span{margin-left:8px}
+#sw pre{margin:0;padding:16px 18px;height:392px;overflow:hidden;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#c9d6e2;white-space:pre-wrap;word-break:break-word}
+#sw .c{color:var(--cy)}#sw .g{color:var(--gr)}#sw .o{color:var(--or)}#sw .m{color:var(--mu)}#sw .y{color:var(--yl)}
+#sw .cur{display:inline-block;width:8px;height:15px;background:var(--cy);vertical-align:-2px;animation:swb 1s steps(1) infinite}
+@keyframes swb{50%{opacity:0}}
+#sw .note{margin-top:10px;font-size:12px;color:var(--mu)}
+@media (max-width:640px){#sw{padding:12px}#sw pre{font-size:11px;height:380px;padding:12px}}
+</style>
+<div class="k">INDEPENDENT SOFTWARE · MARCH 2025 TO NOW</div>
+<h3>What I've built since leaving sales</h3>
+<div class="win"><div class="tb"><i style="background:#f06262"></i><i style="background:#f2be46"></i><i style="background:#54c878"></i><span>levi@builds — terminal</span></div><pre id="swo"></pre></div>
+<div class="note">Illustration of a terminal session. Project facts and test counts come from each project's own repo.</div>
+<script>
+(function(){
+var o=document.getElementById("swo");
+var L=[
+["c","$ builds --since 2025-03"],
+["",""],
+["","<span class=g>✓</span> GovCon Scout       <span class=m>Python · Streamlit · SAM.gov</span>"],
+["m","    finds federal buys worth quoting · 60 offline tests"],
+["","<span class=g>✓</span> Engineering HQ     <span class=m>Python · policy engine</span>"],
+["m","    agents propose, a person approves · hash-chained audit log"],
+["","<span class=g>✓</span> ForgeX + KELQOR    <span class=m>TypeScript · Next.js · Electron</span>"],
+["m","    fixed-price work orders · spend caps on every mission"],
+["","<span class=g>✓</span> Binnacle Connect   <span class=m>Flutter · WebRTC · Supabase</span>"],
+["m","    live boat telemetry and video · 30 test suites"],
+["",""],
+["c","$ cd forgex-kelqor && npm test"],
+["PROG",""],
+["","<span class=g> Test Files  16 passed</span> <span class=m>(16)</span>"],
+["","<span class=g>      Tests  303 passed</span> <span class=m>(303)</span>"],
+["",""],
+["c","$ next --role"],
+["o","→ construction tech sales · BIM/VDC · AI solutions · project engineering"]
+];
+var i=0,h="";
+function bar(n){var w=24,f=Math.round(n/16*w);return '<span class=y> RUN </span> ['+Array(f+1).join("█")+Array(w-f+1).join("·")+'] '+n+'/16 files'}
+function step(){
+ if(i>=L.length){setTimeout(function(){i=0;h="";step()},5000);return}
+ var l=L[i];
+ if(l[0]==="PROG"){var n=0;var t=setInterval(function(){n++;o.innerHTML=h+bar(n)+'\n<span class="cur"></span>';if(n>=16){clearInterval(t);h+=bar(16)+"\n";i++;setTimeout(step,300)}},140);return}
+ if(l[0]==="c"){var s=l[1],k=0;var t2=setInterval(function(){k++;o.innerHTML=h+'<span class=c>'+s.slice(0,k)+'</span><span class="cur"></span>';if(k>=s.length){clearInterval(t2);h+='<span class=c>'+s+'</span>\n';i++;setTimeout(step,450)}},38);return}
+ h+=(l[0]?'<span class='+l[0]+'>'+l[1]+'</span>':l[1])+"\n";i++;o.innerHTML=h+'<span class="cur"></span>';setTimeout(step,l[1]?260:120);
+}
+var started=false;
+function go(){if(!started){started=true;step()}}
+if("IntersectionObserver" in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)go()}).observe(o)}else go();
+})();
+</script>
+</div>
