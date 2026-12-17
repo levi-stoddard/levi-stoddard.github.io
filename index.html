@@ -227,6 +227,41 @@ footer{border-top:1px solid var(--ln);padding:26px 0;color:#5d7389;font:500 12px
 .alt{font-size:14px;color:var(--mu);margin:14px 0 0}
 .alt a{color:var(--cy)}
 .alt button{font:600 12px/1 var(--mono);background:#0b111a;color:var(--tx);border:1px solid var(--ln2);border-radius:14px;padding:6px 10px;margin-left:6px;cursor:pointer}
+/* superflat workflow diagram */
+.wf{margin-top:28px;border:1px solid var(--ln2);border-radius:18px;background:rgba(14,22,33,.85);padding:26px 24px 22px}
+.wf .wfh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.wf .wfh h3{margin:6px 0 0;font-size:22px;line-height:1.2}
+.wf .wfh span{font:500 12px/1.4 var(--mono);color:var(--mu)}
+.wf .fl{display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;gap:34px;align-items:stretch}
+.wf .col{display:flex;flex-direction:column;gap:14px;position:relative}
+.wf .col:not(:last-child):after{content:"";position:absolute;right:-27px;top:50%;width:20px;height:2px;background:var(--ln2)}
+.wf .col:not(:last-child):before{content:"";position:absolute;right:-28px;top:50%;margin-top:-5px;border:6px solid transparent;border-left:8px solid var(--ln2);border-right:0}
+.wf .col.br:after,.wf .col.br:before{display:none}
+.wf .col.br .st2:after{content:"";position:absolute;right:-27px;top:50%;width:20px;height:2px;background:var(--ln2)}
+.wf .st2{position:relative;flex:1;border:1px solid var(--ln);border-radius:12px;background:var(--bg2);padding:14px 14px 13px;display:flex;flex-direction:column;gap:6px;transition:border-color .4s,box-shadow .4s}
+.wf .st2 svg{width:100%;max-width:150px;height:62px;display:block}
+.wf .st2 .n{font:600 11px/1 var(--mono);letter-spacing:.14em;color:var(--or)}
+.wf .st2 b{font-size:15px;line-height:1.25;color:var(--tx)}
+.wf .st2 p{margin:0;font-size:13.5px;line-height:1.45;color:var(--mu)}
+.wf .st2 .tag{align-self:flex-start;font:600 10.5px/1 var(--mono);letter-spacing:.1em;color:var(--cy);border:1px solid rgba(76,195,245,.35);border-radius:99px;padding:5px 8px}
+.wf .ink{fill:none;stroke:var(--tx);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.wf .fnt{fill:none;stroke:var(--ln2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wf .acc{fill:none;stroke:var(--or);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wf .beam{fill:none;stroke:rgba(255,90,90,.85);stroke-width:1.4;stroke-dasharray:4 4}
+.wf .cyl{fill:none;stroke:var(--cy);stroke-width:2;stroke-linecap:round}
+.wf .dot{fill:var(--or)}
+.wf.go .st2{animation:wfpulse 7s infinite}
+.wf.go .s1{animation-delay:0s}.wf.go .s2{animation-delay:1.2s}.wf.go .s3{animation-delay:2.4s}.wf.go .s4{animation-delay:2.4s}.wf.go .s5{animation-delay:3.8s}
+@keyframes wfpulse{0%,100%{border-color:var(--ln);box-shadow:none}8%,18%{border-color:var(--or);box-shadow:0 0 0 3px rgba(242,169,59,.12)}30%{border-color:var(--ln);box-shadow:none}}
+.wf .cap{margin:16px 0 0;font:500 12px/1.5 var(--mono);color:var(--mu)}
+@media(max-width:900px){.wf{padding:20px 16px 18px}.wf .fl{grid-template-columns:1fr;gap:30px}
+ .wf .col:not(:last-child):after,.wf .col.br .st2:last-child:after{right:auto;left:50%;top:auto;bottom:-24px;width:2px;height:16px;margin-left:-1px;display:block}
+ .wf .col:not(:last-child):before{right:auto;left:50%;top:auto;bottom:-30px;margin:0 0 0 -6px;border:6px solid transparent;border-top:8px solid var(--ln2);border-bottom:0;display:block}
+ .wf .col.br .st2:first-child:after{display:none}
+ .wf .col.br{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .wf .col.br:after,.wf .col.br:before{display:block}
+ .wf .col.br .st2:after{display:none}}
+@media(max-width:520px){.wf .col.br{grid-template-columns:1fr}}
 /* plan-sheet tabs */
 #work{position:relative}
 .tabs{position:sticky;top:66px;z-index:40;background:rgba(11,17,26,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
@@ -470,6 +505,34 @@ body.night #nightv{opacity:1}
  <h2 class="rv">Superflat floors, guided by survey</h2>
  <p class="lead rv">At Stoddard Construction a Trimble robotic total station locked onto the laser screed head and held it to the 3D model, so the slab came in flat and level. Press Replay to watch another pass.</p>
  <div class="frame rv"><iframe src="superflat.html" title="Superflat floor animation" loading="lazy" style="height:600px"></iframe></div>
+ <div class="wf rv" id="wf" role="group" aria-labelledby="wfh">
+  <div class="wfh"><div><div class="k">How a superflat slab came together</div><h3 id="wfh">From formwork to FF/FL numbers</h3></div><span>Stoddard Construction · 1999 to 2008</span></div>
+  <div class="fl">
+   <div class="col"><div class="st2 s1">
+    <svg viewBox="0 0 150 62" aria-hidden="true"><path class="fnt" d="M8 50h134"/><path class="ink" d="M18 50V30h8v20M124 50V30h8v20M26 34h98"/><path class="ink" d="M22 30l-6-8M128 30l6-8"/><path class="acc" d="M26 46h98"/></svg>
+    <span class="n">01</span><b>Set the forms</b><p>Formwork goes in around the slab.</p>
+   </div></div>
+   <div class="col"><div class="st2 s2">
+    <svg viewBox="0 0 150 62" aria-hidden="true"><path class="ink" d="M14 58l8-22M34 58l-8-22M24 36v22M17 36h14M18 36V24h12v12M20 24v-5h8v5"/><circle class="ink" cx="24" cy="30" r="2"/><path class="ink" d="M116 58V16"/><path class="ink" d="M112 16h8"/><circle class="cyl" cx="116" cy="12" r="4"/><path class="beam" d="M30 28L112 13"/><path class="fnt" d="M44 50h96"/><circle class="dot" cx="62" cy="50" r="2.5"/><circle class="dot" cx="86" cy="50" r="2.5"/><circle class="dot" cx="116" cy="50" r="2.5"/></svg>
+    <span class="n">02</span><b>Shoot the points</b><p>A Topcon robotic total station and prism pole map the forms and establish grades.</p>
+   </div></div>
+   <div class="col br">
+    <div class="st2 s3">
+     <svg viewBox="0 0 150 62" aria-hidden="true"><path class="ink" d="M16 58l7-18M30 58l-7-18M23 40v18M18 40h10M19 40v-8h8v8"/><path class="cyl" d="M23 28c-6 0-10-2-10-4s4-4 10-4 10 2 10 4-4 4-10 4z"/><path class="beam" d="M33 24h96"/><path class="ink" d="M60 50h70M78 50V36M112 50V36"/><rect class="acc" x="74" y="22" width="8" height="8" rx="1"/><rect class="acc" x="108" y="22" width="8" height="8" rx="1"/></svg>
+     <span class="n">03 · 2D</span><b>2D screed</b><p>A rotating laser on a tripod sets the plane. Receivers on the screed head hold it to grade.</p><span class="tag">ROTATING LASER</span>
+    </div>
+    <div class="st2 s4">
+     <svg viewBox="0 0 150 62" aria-hidden="true"><path class="ink" d="M118 58l7-18M132 58l-7-18M125 40v18M120 40h10M120 40V28h10v12M122 28v-5h6v5"/><circle class="ink" cx="125" cy="34" r="2"/><path class="ink" d="M14 50h74M30 50V40h40v10M50 40V18"/><circle class="cyl" cx="50" cy="14" r="4"/><path class="beam" d="M118 32L54 15"/><path class="acc" d="M14 54h74"/></svg>
+     <span class="n">03 · 3D</span><b>3D screed</b><p>A Trimble 5600 DR200+ with Autolock and an early ATS tracks the screed head and holds it to the model.</p><span class="tag">ROBOTIC TOTAL STATION</span>
+    </div>
+   </div>
+   <div class="col"><div class="st2 s5">
+    <svg viewBox="0 0 150 62" aria-hidden="true"><path class="ink" d="M10 44l26-14h104l-26 14zM10 44v8h104v-8M114 52l26-14v-8"/><path class="acc" d="M10 44h104l26-14"/><path class="cyl" d="M30 22h80M30 18v8M110 18v8"/></svg>
+    <span class="n">04</span><b>Superflat floor</b><p>Finished and measured to FF/FL flatness and levelness tolerances.</p>
+   </div></div>
+  </div>
+  <p class="cap">2D or 3D paving, depending on the job. Diagram is an illustration.</p>
+ </div>
 </div></section>
 
 <section id="projects" class="pnl" role="tabpanel" aria-labelledby="tab-projects"><div class="wrap">
@@ -747,6 +810,7 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 toast.addEventListener('click',function(e){if(e.target.closest('[data-tclose]'))toast.classList.remove('on')});
 
+(function(){var w=document.getElementById('wf');if(!w)return;if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){w.classList.add('go');o.disconnect()}},{threshold:.25});o.observe(w)}else w.classList.add('go')})();
 /* ---------- plan-sheet tabs ---------- */
 function showTab(id,scroll){
  var i=-1;PN.forEach(function(p,k){if(p.id===id)i=k});if(i<0)return false;
